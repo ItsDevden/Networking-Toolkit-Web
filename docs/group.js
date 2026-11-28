@@ -486,7 +486,7 @@ for(const eventName of ['pointerdown','keydown','input','focusin']){
  content.addEventListener(eventName,()=>{lastWorkspaceInput=Date.now()},true);
 }
 function workspaceEditInProgress(){
- if(active==='topology'||active==='notes'||active==='chart')return false;
+ if(active==='topology'||active==='notes'||active==='chart'||active==='matrix')return false;
  if(document.querySelector('dialog[open]:not([data-merge-safe]),.chart-ssh-draft'))return true;
  const focused=document.activeElement;
  if(focused&&content.contains(focused)&&focused.matches('input,textarea,select,[contenteditable="true"],.vlsm-cell-input'))return true;
