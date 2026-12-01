@@ -5,8 +5,25 @@ const dock=$('group-toggle'), panel=$('group-overlay');
 if(!dock||!panel)return;
 const config=window.DEVDEN_GROUP_CONFIG||{};
 const ready=Boolean(/^https:\/\//.test(config.url||'')&&typeof config.anonKey==='string'&&config.anonKey.length>20);
-const identityKey='devden-classroom-member-id-v1';let memberId=localStorage.getItem(identityKey);if(!memberId){memberId=crypto.randomUUID();localStorage.setItem(identityKey,memberId)}
-const memberKey='devden-group-memberships-v1',soloKey='devden-group-solo-backup-v1',activeKey='devden-group-was-active-v1',draftKey='devden-group-recovery-v1';
+const authKey='devden-group-auth-v2';
+let session=null,authPending=null,memberId=null;
+try{session=JSON.parse(localStorage.getItem(authKey)||'null');memberId=session?.user?.id||null}catch{}
+async function groupAuth(){
+ if(session?.access_token&&memberId&&session.expires_at>Date.now()/1000+60)return session.access_token;
+ if(authPending)return authPending;
+ authPending=(async()=>{
+  const refresh=!!session?.refresh_token;
+  const endpoint=refresh?'/auth/v1/token?grant_type=refresh_token':'/auth/v1/signup';
+  const res=await fetch(config.url.replace(/\/$/,'')+endpoint,{method:'POST',headers:{apikey:config.anonKey,'Content-Type':'application/json'},body:JSON.stringify(refresh?{refresh_token:session.refresh_token}:{data:{}}),signal:AbortSignal.timeout(12000)});
+  const data=await res.json();
+  if(!res.ok||!data.access_token||!data.refresh_token||!data.user?.id)throw Error(data.msg||data.message||'Group authentication failed. Enable anonymous sign-ins in Supabase.');
+  if(memberId&&memberId!==data.user.id)throw Error('Group identity changed; sign in again before continuing.');
+  session={...data,expires_at:data.expires_at||Date.now()/1000+Number(data.expires_in||3600)};memberId=data.user.id;
+  localStorage.setItem(authKey,JSON.stringify(session));return session.access_token;
+ })();try{return await authPending}finally{authPending=null}
+}
+
+const memberKey='devden-group-memberships-v2',soloKey='devden-group-solo-backup-v1',activeKey='devden-group-was-active-v2',draftKey='devden-group-recovery-v1';
 // Snapshot polling is a recovery path. It can be awakened by a future Realtime event.
 // Keep responsive polling while collaborators are active; back off when idle or alone.
 const GROUP_POLL_ACTIVE_MS=950;
@@ -73,7 +90,8 @@ async function persistMovement(positions){
 window.DevDenLiveMovement={send:realtimeMotion,persist:persistMovement,connected:()=>!!activeGroup};
 function realtimeStart(group){
  realtimeStop();
- if(!ready||!group||typeof WebSocket==='undefined')return;
+ // Public broadcast is disabled until private Realtime authorization is deployed.
+ return; // authenticated polling and persisted movement remain authoritative
  realtimeGroup=group;
  const connectSocket=()=>{
   if(activeGroup!==group||realtimeGroup!==group)return;
@@ -346,8 +364,9 @@ window.addEventListener('devden-notes-blur',()=>{clearTimeout(notesCursorTimer);
 const makeCode=()=>{const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',bytes=new Uint8Array(12);crypto.getRandomValues(bytes);return [...bytes].map(b=>alphabet[b%alphabet.length]).join('')};
 const rpc=async(name,payload={})=>{
  if(!ready)throw Error('Live Groups is currently unavailable.');
+ const token=await groupAuth();payload={...payload};if('p_actor_id' in payload)payload.p_actor_id=memberId;else if('p_member_id' in payload)payload.p_member_id=memberId;
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
- try{const res=await fetch(config.url.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':config.anonKey,'Authorization':'Bearer '+config.anonKey,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});const data=await res.json();if(!res.ok)throw Error(data.message||'Group service returned '+res.status);return data}finally{clearTimeout(timer)}
+ try{const res=await fetch(config.url.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':config.anonKey,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});const data=await res.json();if(!res.ok)throw Error(data.message||'Group service returned '+res.status);return data}finally{clearTimeout(timer)}
 };
 const groupButton=group=>`<button type="button" class="group-choice ${selectedCode===group.code?'selected':''}" data-select="${escapeHTML(group.code)}"><span class="group-choice-name">${escapeHTML(group.name)}</span>${activeGroup?.code===group.code&&!failures?'<span class="group-active-dot" aria-label="Connected"></span>':''}<span class="group-choice-arrow">›</span></button>`;
 const memberView=(group)=>{

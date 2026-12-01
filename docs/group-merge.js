@@ -47,7 +47,7 @@
   if(base===undefined&&indexed(ours)&&indexed(theirs))base=[];
   if(indexed(base)&&indexed(ours)&&indexed(theirs)){
    const b=new Map(base.map(x=>[x.id,x])),o=new Map(ours.map(x=>[x.id,x])),t=new Map(theirs.map(x=>[x.id,x]));
-   const ids=[...new Set([...theirs.map(x=>x.id),...ours.map(x=>x.id)])];
+   const common=base.map(x=>x.id).filter(id=>o.has(id)&&t.has(id));const commonSet=new Set(common),order=a=>a.map(x=>x.id).filter(id=>commonSet.has(id));const oo=order(ours),tt=order(theirs),oc=!same(oo,common),tc=!same(tt,common);if(oc&&tc&&!same(oo,tt))conflicts.push(path+'/order');const primary=oc&&!tc?ours:theirs,secondary=primary===ours?theirs:ours;const ids=[...new Set([...primary.map(x=>x.id),...secondary.map(x=>x.id)])];
    return ids.map(id=>reconcile(b.get(id),o.get(id),t.get(id),path+'/'+id,conflicts)).filter(x=>x!==undefined);
   }
   // An edit to the exact same field is not safely mergeable.
