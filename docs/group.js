@@ -529,7 +529,7 @@ if(!activeGroup||busy||transferPending||movementPending)return;busy=true;const g
  if(active==='chart'&&lastLocalActivity!==syncStart){local=current();serialized=JSON.stringify(local);dirty=serialized!==lastSaved;}
  if((active!=='chart'&&lastLocalActivity!==syncStart)||window.DevDenSketch?.drawing?.()||(active==='topology'&&typeof topoDrag!=='undefined'&&topoDrag))return;
  if(remote.revision!==group.revision){
-  if(workspaceEditInProgress()){const b=baseDocument?.state||{},r=remote.document?.state||{};const keys={vlsm:['vlsm','fields'],flsm:['flsm','fields'],v6flsm:['v6flsm','fields'],ipv4:['ipv4','fields'],ipv6:['ipv6','fields'],checklist:['checklistDevices']}[active]||[];if(keys.some(k=>!DevDenMerge.same(b[k],r[k])))return;}
+  if(workspaceEditInProgress()){const b=baseDocument?.state||{},r=remote.document?.state||{};const keys={config:['configLibrary','networkChart'],vlsm:['vlsm','fields'],flsm:['flsm','fields'],v6flsm:['v6flsm','fields'],ipv4:['ipv4','fields'],ipv6:['ipv6','fields'],checklist:['checklistDevices']}[active]||[];if(keys.some(k=>!DevDenMerge.same(b[k],r[k])))return;}
   lastRemoteActivity=Date.now();
   if(active==='topology'&&(typeof topoDrag!=='undefined'&&topoDrag||Date.now()-lastLocalActivity<700||lastLocalActivity!==syncStart))return;
   const conflicts=[];const merged=DevDenMerge.reconcile(baseDocument||remote.document,local,remote.document,'',conflicts);
