@@ -197,7 +197,7 @@ try{groups=JSON.parse(localStorage.getItem(memberKey)||'[]');if(!Array.isArray(g
 const saveGroups=()=>localStorage.setItem(memberKey,JSON.stringify(groups));
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Checklist navigation belongs to each browser, not the shared document.
-function groupDocument(document){const copy=structuredClone(document);if(copy?.state){delete copy.state.checklistSelected;if(copy.state.notes)copy.state.notes.selected=null;for(const d of copy.state.checklistDevices||[])delete d.category;}if(copy?.topology){delete copy.topology.view;delete copy.topology.cable;}if(copy?.state&&copy?.topology){lanMigration(copy.state,copy.topology);for(const subnet of copy.state.networkChart?.subnets||[]){delete subnet.ssh;subnet.sshEntries=[];}}return JSON.parse(JSON.stringify(copy))}
+function groupDocument(document){const copy=structuredClone(document);if(copy?.state){if(Array.isArray(copy.state.recycleBin))copy.state.recycleBin=copy.state.recycleBin.filter(r=>r.group===(activeGroup?'shared':null)).slice(0,100);delete copy.state.checklistSelected;if(copy.state.notes)copy.state.notes.selected=null;for(const d of copy.state.checklistDevices||[])delete d.category;}if(copy?.topology){delete copy.topology.view;delete copy.topology.cable;}if(copy?.state&&copy?.topology){lanMigration(copy.state,copy.topology);for(const subnet of copy.state.networkChart?.subnets||[]){delete subnet.ssh;subnet.sshEntries=[];}}return JSON.parse(JSON.stringify(copy))}
 const current=()=>groupDocument(projectSnapshot());
 const palette=()=>typeof TOPO_PALETTE!=='undefined'?TOPO_PALETTE:['#8bafff','#68c4a2','#b48bec','#eead6f'];
 const memberColor=id=>{const roster=rosterCache[activeGroup?.code]||[];const position=Math.max(0,roster.findIndex(m=>m.id===id));return palette()[position%palette().length]};
@@ -268,7 +268,7 @@ async function finishEdit(ref){return finishEdits([ref])}
 window.DevDenCollab={paint:updateVisualLocks,connected:online,acquire,acquireMany,finishEdit,finishEdits,
  requestTakeover(){/* First owner keeps the object; ordinary clicks cannot steal it. */},
  canEdit(el){if(!activeGroup||!el)return true;const kind=el.dataset.device?'device':el.dataset.zone?'zone':el.dataset.note?'note':'link';const id=el.dataset.device||el.dataset.zone||el.dataset.note||el.dataset.link;return !lockOwner(lockKey(kind,id))},
- canEditRef(ref){return !activeGroup||!lockOwner(lockKey(ref.kind,ref.id))},isGroupActive(){return !!activeGroup},sshStorageKey(){return activeGroup?`devden-local-ssh-${activeGroup.code}`:null},notesEditable(id){return !activeGroup||ownLock(lockKey('notes',id))},
+ canEditRef(ref){return !activeGroup||!lockOwner(lockKey(ref.kind,ref.id))},isGroupActive(){return !!activeGroup},recycleScope(){return activeGroup?'shared':null},reviewAuthor(){return activeGroup?.nickname||null},sshStorageKey(){return activeGroup?`devden-local-ssh-${activeGroup.code}`:null},notesEditable(id){return !activeGroup||ownLock(lockKey('notes',id))},
  warn(){updateVisualLocks();}};
 function updateVisualLocks(){
  const board=document.getElementById('topo-board');if(board){board.querySelectorAll('.devden-collab-tag').forEach(e=>e.remove());board.querySelectorAll('[data-device],[data-zone],[data-note],[data-link]').forEach(el=>{
@@ -422,7 +422,7 @@ $('group-create').onclick=()=>dialog('Create group','<label>Group name<input id=
 $('group-join').onclick=()=>dialog('Join group','<label>Join code<input id="group-join-code" maxlength="20" autocomplete="off" spellcheck="false" placeholder="XXXXXXXXXXXX"></label><label>Your display name in this group<input id="group-join-nickname" required autocomplete="nickname" placeholder="Router Goblin"></label>',async d=>{const code=d.querySelector('#group-join-code').value.toUpperCase().replace(/[^A-Z2-9]/g,'');if(code.length!==12)throw Error('Enter the 12-character join code.');const nickname=d.querySelector('#group-join-nickname').value.trim();if(!nickname)throw Error('Enter your display name.');const remote=await rpc('devden_register_member',{p_code:code,p_member_id:memberId,p_nickname:nickname});if(!remote)throw Error('Group not found. Check the code.');let g=groups.find(x=>x.code===code);if(!g){g={code,name:remote.name,nickname};groups.push(g);saveGroups()}else{g.nickname=nickname;saveGroups()}selectedCode=g.code;render();await connect(g,remote)});
 function addSoloProject(snapshot,name){
  const library=templateLibrary();
- library.push({id:'group-'+Date.now().toString(36)+'-'+crypto.randomUUID().slice(0,8),name,...structuredClone(snapshot)});
+ snapshot=structuredClone(snapshot);delete snapshot.state.recycleBin;library.push({id:'group-'+Date.now().toString(36)+'-'+crypto.randomUUID().slice(0,8),name,...structuredClone(snapshot)});
  saveTemplateLibrary(library);
 }
 function saveGroupToSolo(){
@@ -451,7 +451,7 @@ async function shareSoloProject(templateId){
   // An explicit, confirmed replacement is allowed even with unsynced group
   // edits. Preserve a recovery snapshot before replacing them.
   if(dirty||JSON.stringify(current())!==lastSaved)saveRecovery(group);
-  const snapshot={version:2,state:structuredClone(selected.state),topology:structuredClone(selected.topology)};
+  const snapshot={version:2,state:structuredClone(selected.state),topology:structuredClone(selected.topology)};delete snapshot.state.recycleBin;
   // Fetch the latest revision instead of rejecting a valid upload because a
   // collaborator happened to save between two ordinary background polls.
   let uploaded=false;

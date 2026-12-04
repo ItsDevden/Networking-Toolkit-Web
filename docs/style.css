@@ -1024,3 +1024,4 @@ body{background:var(--bg)}
 #smart-lan-jump{max-width:180px;min-width:90px;font-size:12px;padding:4px 7px;background:#252e38;border:1px solid #3b4855;color:#d4deea}
 #smart-group-status{white-space:nowrap;margin-right:auto}
 @media(max-width:850px){#smart-lan-jump{max-width:110px;min-width:65px}#smart-group-status{display:none}}
+.desktop36-topo-context{position:fixed;z-index:5000;display:grid;min-width:170px;padding:5px;border:1px solid #536274;background:#222b35;border-radius:6px;box-shadow:0 6px 20px #0009}.desktop36-topo-context button{background:transparent;color:#e5e9ef;border:0;text-align:left;padding:7px 12px;border-radius:3px;cursor:pointer}.desktop36-topo-context button:hover{background:#374a60}.topo-edit-menu .topo-menu-panel{max-height:min(65vh,480px);overflow-y:auto}
