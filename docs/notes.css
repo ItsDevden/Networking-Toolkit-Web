@@ -515,3 +515,4 @@ body:has(#content.notes-content) #main{padding:0!important}
 
 /* 4.1: context menus remain within short viewports; no additional workspace rails. */
 .word-context-menu{max-height:calc(100vh - 12px);overflow-y:auto;overscroll-behavior:contain}.word-controls :disabled,.word35-table-more:disabled{opacity:.42;cursor:default}
+.word50-equation{font-family:"Cambria Math","STIX Two Math",serif;white-space:pre-wrap;padding:0 .2em;cursor:pointer}
