@@ -268,3 +268,222 @@
 .notes-content .word-ribbon-reveal{align-self:flex-end;margin:3px 8px;max-height:30px;font-size:16px;flex:0 0 auto}.word-ribbon-peek .word-ribbon-reveal{display:none!important}
 /* Keep the font-size value readable in the compact Word ribbon. */
 .word-controls #notes-font-size{width:53px!important;min-width:53px;box-sizing:border-box;padding-inline:5px!important}
+
+/* 3.3: Word-style backstage and auto-hide ribbon. The reveal strip stays full width. */
+.word-ribbon-head{position:relative;flex:0 0 auto;min-width:0;z-index:15}
+.notes-content .word-ribbon-head .word-ribbon-reveal{width:100%;margin:0;height:30px;max-height:30px;display:none;border:0;border-bottom:1px solid #444;border-radius:0;text-align:right;background:#1f242c;padding:0 12px;box-sizing:border-box}
+.word-ribbon-reveal span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:24px;border:1px solid #45484e;border-radius:4px}
+[data-ribbon-mode=auto] .word-ribbon-head .word-ribbon-reveal{display:block!important}
+[data-ribbon-mode=auto] .word-ribbon-head .word-tabs,[data-ribbon-mode=auto] .word-ribbon-head #notes-toolbar{position:absolute;left:0;right:0;z-index:20;box-shadow:0 7px 15px #0005}
+[data-ribbon-mode=auto] .word-ribbon-head .word-tabs{top:30px;height:40px;box-sizing:border-box}
+[data-ribbon-mode=auto] .word-ribbon-head #notes-toolbar{top:70px}
+.word-ribbon-head .word-tabs{background:#151515;align-items:center;padding:0 8px;gap:2px;min-height:36px}
+.word-ribbon-head .word-tabs button[role=tab]{padding:9px 13px;color:#f1f1f1;font-size:13px;border-radius:0}
+.word-ribbon-head .word-tabs button[aria-selected=true]{font-weight:600;box-shadow:inset 0 -3px #79a8ed}
+.notes-content .word-ribbon-head #notes-toolbar{background:#272727;border-radius:0 0 7px 7px}
+.notes-content .word-panel{gap:0;min-height:108px;padding:8px 8px 6px}
+.notes-content .word-group{min-width:90px;max-width:330px;padding:0 9px;border-color:#494949}
+.notes-content .word-controls button:not(:hover),.notes-content .word-controls select:not(:hover){background:#292929;border-color:#444}
+.notes-content .word-controls button{border-radius:3px;white-space:nowrap}
+.notes-content .word-controls button:hover{background:#424242;border-color:#666}
+.notes-content .word-tabs #word-share{background:#548be0;border:1px solid #6798e5;color:#101722;font-weight:600;border-radius:4px;margin:3px 4px;padding:7px 14px;min-width:76px}
+#word-share-dialog .word-share-body{display:flex;flex-direction:column;gap:12px;padding:12px 0}#word-share-url{width:100%;box-sizing:border-box}
+.word-backstage33{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#171717;color:#eee;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif}
+.word-backstage33[open]{display:grid;grid-template-columns:190px minmax(0,1fr)}
+.word-backstage33 nav{background:#0d0d0d;padding:15px 0;gap:3px;overflow:auto;border-right:1px solid #252525}
+.word-backstage33 nav button{border:0;border-radius:0;background:transparent;display:flex;align-items:center;gap:15px;padding:12px 18px;font-size:14px;min-height:44px}
+.word-backstage33 nav button.selected{box-shadow:inset 3px 0 #83b1f5;background:#242424;color:#a8c9fc}
+.word-backstage33 nav button:hover{background:#242424}.word-file-navicon{font-size:20px;width:22px;text-align:center}
+.word-backstage33 nav .word-file-navbreak{margin-top:12px;border-top:1px solid #424242}
+.word-backstage33 section{padding:30px clamp(18px,4vw,70px);gap:18px;display:flex;align-items:stretch;min-width:0;overflow:auto}
+.word-backstage33 section h2{font-size:23px;margin:0;font-weight:600}.word-backstage33 section button{min-width:0}.word-backstage33 .word-file-subtitle{margin:0;color:#aaa}
+.word-file-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,190px));gap:22px;margin-bottom:20px}
+.word-file-tiles .word-file-tile{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 8px;text-align:center;min-height:174px}.word-file-tiles .word-file-tile:hover{background:#242424}
+.word-file-paper{background:#fff;color:#2459a3;border:1px solid #b5b5b5;width:88px;height:116px;display:grid;place-items:center;font-size:28px;box-shadow:0 2px 6px #0004}
+.word-file-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.word-file-filters button{border-radius:24px;padding:7px 14px;background:#282828;color:#eee;border:1px solid #626262;font-size:13px}.word-file-filters button.selected{background:#548be0;color:#0d1828;border-color:#548be0}.word-file-filters input{margin-left:auto;flex:1;min-width:160px;max-width:460px;background:#282828;border:1px solid #666;padding:9px 12px;color:#eee;border-radius:5px}
+.word-file-list{display:flex;flex-direction:column;border-top:1px solid #454545}.word-file-row{display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid #454545}.word-file-row:hover{background:#202020}.word-file-row .word-file-open{flex:1;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:9px 6px;min-width:0}.word-file-open span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.word-file-row small{color:#aaa;font-size:12px;white-space:nowrap}.word-file-icon{background:#215cac;color:#fff;border-radius:3px;min-width:26px;height:30px;display:grid;place-items:center;font-weight:bold}.word-file-row .word-file-star{border:0;background:transparent;font-size:21px;color:#9ebff5;padding:6px 12px}.word-file-primary{align-self:flex-start;border-color:#6693d3!important}
+.word-comment-item{border-bottom:1px solid #4b4b4b;padding:8px 0}.word-comment-item p{margin:6px 0}.word-comment-item small{color:#9db5d4}
+@media(max-width:680px){.word-backstage33[open]{grid-template-columns:112px minmax(0,1fr)}.word-backstage33 nav button{gap:6px;padding:9px 8px;font-size:12px}.word-backstage33 section{padding:16px}.word-file-row>small{display:none}.word-file-tiles{gap:8px}.word-file-filters input{margin-left:0}}
+.word-file-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:16px;max-width:1100px}.word-file-cards .word-file-card{display:flex;flex-direction:column;gap:12px;background:#282828;border:1px solid #555;padding:12px;min-width:0}.word-file-preview{background:#fff;color:#252525;min-height:110px;max-height:160px;padding:18px;font:10px/1.5 Georgia,serif;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}.word-file-card strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.notes-content .word-controls .word-large-command{min-height:63px;max-width:112px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px 8px;white-space:normal;text-align:center;border-color:transparent;background:transparent}.word-large-command svg{width:26px;height:26px;color:#a6c3ef;flex-shrink:0}.notes-content .word-controls .word-large-command:hover{border-color:#666;background:#3a3a3a}
+.notes-content .word-controls .word-theme-tile{background:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;max-width:100px;border:1px solid #444;padding:3px}.word-theme-paper{background:white;color:#315a93;display:flex;flex-direction:column;align-items:flex-start;width:69px;height:45px;padding:5px;font-size:12px;overflow:hidden;text-align:left}.word-theme-paper small{font-size:7px!important;color:inherit!important;padding:0!important}.word-theme-paper i{font-size:6px;color:#333}.word-guide-header{position:absolute;text-align:center;font-size:10px;color:#a5a9b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.word-guide-footer{margin-right:auto;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;padding-left:17mm}.notes-content #notes-editor[style*="--word-heading-color"] :is(h1,h2,h3,h4,h5,h6){color:var(--word-heading-color)}
+/* Compact vertical command groups avoid an unnecessary horizontal toolbar at normal desktop widths. */
+.word-panel[data-tab="Insert"] .word-group[data-group="Pages"],.word-panel[data-tab="Insert"] .word-group[data-group="Header & footer"]{min-width:120px;max-width:145px}
+.word-panel[data-tab="Insert"] .word-group[data-group="Pages"] .word-controls,.word-panel[data-tab="Insert"] .word-group[data-group="Header & footer"] .word-controls{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.word-panel[data-tab="Insert"] :is([data-group="Pages"],[data-group="Header & footer"]) .word-large-command{min-height:25px;max-width:none;flex-direction:row;justify-content:flex-start;gap:7px;white-space:nowrap;padding:2px 4px;font-size:12px}.word-panel[data-tab="Insert"] :is([data-group="Pages"],[data-group="Header & footer"]) .word-large-command svg{width:18px;height:18px}
+.word-panel[data-tab="Insert"] .word-group[data-group="Tables"]{min-width:168px;max-width:185px}.word-panel[data-tab="Insert"] .word-group[data-group="Tables"] .word-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.word-panel[data-tab="Insert"] .word-group[data-group="Tables"] .word-controls #notes-table{grid-column:1/-1;min-height:29px;max-width:none;flex-direction:row;justify-content:center}.word-panel[data-tab="Insert"] .word-group[data-group="Tables"] .word-controls svg{width:20px;height:20px}.word-panel[data-tab="Insert"] .word-group[data-group="Tables"] .word-controls button:not(#notes-table){padding:3px;min-height:24px}
+.word-panel[data-tab="Insert"] .word-group[data-group="Illustrations"]{min-width:145px;max-width:185px}.word-panel[data-tab="Insert"] .word-group[data-group="Links & text"]{min-width:170px;max-width:185px}.word-panel[data-tab="Insert"] .word-group[data-group="Text"]{min-width:170px;max-width:200px}.word-panel[data-tab="Insert"] .word-group[data-group="Symbols"]{min-width:80px;max-width:90px}
+.word-panel[data-tab="Insert"] .word-controls .word-large-command{min-height:30px;flex-direction:row;gap:4px;padding:3px 4px}.word-panel[data-tab="Insert"] .word-controls .word-large-command svg{width:20px;height:20px}.word-panel[data-tab="Insert"] .word-controls button{font-size:12px}
+.word-panel[data-tab="Design"] .word-group[data-group="Document themes"]{min-width:340px;max-width:none}.word-panel[data-tab="Design"] .word-controls .word-theme-tile{min-width:78px}
+.notes-content #notes-editor.word-paper-light{color:#20242b!important}.notes-content #notes-editor.word-paper-light :is(h1,h2,h3,h4,h5,h6){color:var(--word-heading-color,#243b52)}.notes-content #notes-editor:not(.word-paper-light)[style*="--word-heading-color"] :is(h1,h2,h3,h4,h5,h6){color:color-mix(in srgb,var(--word-heading-color) 45%,#fff)}
+
+/* 3.4: Word-style Home ribbon: compact rows, not new permanent panels. */
+.notes-content .word-home34 .word-group[data-group="Font"]{min-width:355px;max-width:435px}
+.notes-content .word-home34 .word-group[data-group="Paragraph"]{min-width:250px;max-width:295px}
+.notes-content .word-home34 :is([data-group="Font"],[data-group="Paragraph"]) .word-controls{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.word-home-row{display:flex;align-items:center;gap:3px;white-space:nowrap;min-width:0}.word-home-row button{min-width:27px!important;padding:3px 5px!important}.word-home-row select{min-width:0;max-width:135px;padding:3px!important}.word-home-row .word-font-picker{flex:1;min-width:150px}.word-font-picker{display:flex;min-width:0;align-items:stretch;gap:0;max-width:250px}.notes-content .word-font-picker input{min-width:0;width:100%;flex:1;border-radius:4px 0 0 4px!important;padding:4px 6px!important}.notes-content .word-font-picker button{border-radius:0 4px 4px 0!important;min-width:24px;padding:2px!important;margin-left:-1px}.word-font-first{width:100%}.word-font-first .notes-font-size{white-space:nowrap;display:flex;align-items:center;gap:2px}.notes-content .word-home34 .word-group[data-group="Clipboard"]{min-width:136px;max-width:150px}.word-clipboard-main{display:flex;flex-direction:column}.word-clipboard-stack{display:flex;flex-direction:column;gap:2px;max-width:90px}.notes-content .word-clipboard-stack button{min-height:21px;padding:2px 6px;font-size:11px;text-align:left}.notes-content .word-paste34{height:74px;min-width:46px}.word-paste34::before{content:'▣';display:block;font-size:25px;color:#edc881}.notes-content .word-home34 .word-group[data-group="Styles"]{min-width:230px;max-width:280px}.notes-content .word-style-preview{background:#e8e8e8!important;color:#202020!important;border-color:#aaa!important;min-height:40px!important;font-family:Calibri,Arial,sans-serif}.notes-content .word-style-preview:nth-of-type(2){font-size:17px;font-weight:600}.notes-content .word-style-preview:nth-of-type(3){font-size:14px;color:#244a78!important}.notes-content .word-style-preview:nth-of-type(4){font-style:italic}.notes-content .word-home34 .word-group[data-group="Editing"]{min-width:100px;max-width:130px}.notes-content .word-home34 .word-group[data-group="Editing"] .word-controls{flex-direction:column;align-items:stretch}.notes-content .word-edit-command{height:25px!important;min-height:25px!important;flex-direction:row!important;justify-content:flex-start!important;max-width:none!important}.notes-content .word-edit-command svg{width:16px;height:16px}.word-font-dialog{width:min(440px,92vw);min-width:0;max-height:85dvh;box-sizing:border-box;padding:16px}.word-font-dialog header{display:flex;align-items:center;justify-content:space-between}.word-font-dialog h3{margin:0}.word-font-tools{display:flex;gap:8px;align-items:center}.word-font-tools small{color:#a7afbe}.word-font-list{max-height:42vh;overflow:auto;display:flex;flex-direction:column;margin-top:8px;border:1px solid #525865;border-radius:4px}.word-font-list button{border:0;border-bottom:1px solid #333;border-radius:0;text-align:left;background:#272727;min-height:29px;font-size:16px;flex-shrink:0}.word-font-list button[aria-selected=true]{background:#36557c}.word-font-list button:hover,.word-font-list button:focus{background:#3d475a}.word-font-section{padding:7px;background:#1a1e25;font-size:11px;color:#bcc7d7}.word-font-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.word-advanced-font{width:min(440px,90vw);min-width:0}.word-advanced-font .word-inline-check{flex-direction:row;align-items:center}.word-advanced-font select{background:#1b2028;color:#fff;border:1px solid #596475;padding:8px}.word-context-menu{position:fixed;z-index:10000;display:flex;flex-direction:column;min-width:160px;background:#242424;color:#eee;border:1px solid #606060;border-radius:5px;padding:4px;box-shadow:0 6px 20px #0008}.word-context-menu button{text-align:left;background:transparent;border:0;border-radius:3px;color:inherit;padding:6px 12px;font-size:13px}.word-context-menu button:hover,.word-context-menu button:focus{background:#454545}.word-context-menu hr{border:0;border-top:1px solid #505050;margin:3px 4px}
+/* Clipboard and Home group layout remains within the same ribbon height. */
+.notes-content .word-home34 .word-group[data-group="Clipboard"]{min-width:204px;max-width:215px}.notes-content .word-home34 .word-group[data-group="Clipboard"] .word-controls{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:4px}.notes-content .word-clipboard-stack{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,25px);gap:3px}.notes-content .word-clipboard-stack button:nth-child(3){grid-column:1/-1}.notes-content .word-clipboard-stack button{min-height:25px;padding:2px 4px;white-space:nowrap}.notes-content .word-home34 .word-group[data-group="Paragraph"]{min-width:350px;max-width:410px}.notes-content .word-home34 .word-group[data-group="Font"]{min-width:355px;max-width:450px}.notes-content .word-home34 .word-group[data-group="Styles"] .word-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.notes-content .word-home34 #notes-block{grid-column:1/-1}.notes-content .word-home34 .word-style-preview{min-height:29px!important}.notes-content .word-home34 .word-group[data-group="Styles"]{min-width:170px;max-width:210px}
+.word-comment-anchor{display:inline-block;width:0;max-width:0;height:0;overflow:hidden;font-size:0}.word-reference-ref{color:#8bb5f7;cursor:pointer;font-size:.75em}.word-reference-body{font-size:.9em;border-top:1px solid #6b7280;padding:5px 0;margin-top:8px;white-space:pre-wrap}.word-reference-label{font-weight:600}.word-comment-item button+button{margin-left:4px}.notes-content .word-clipboard-stack button:nth-child(3){grid-column:auto}.notes-content .word-clipboard-stack button:nth-child(3),.notes-content .word-clipboard-stack button:nth-child(4){font-size:10px;padding:2px}.notes-content .word-home34 .word-group[data-group="Clipboard"]{min-width:215px;max-width:235px}
+
+/* 3.5 desktop ribbon: Word reference proportions, flat commands, original vector icons.
+   No new permanent side panels. Horizontal scrolling is confined to the ribbon. */
+.notes-content .notes-workspace.word35{border-radius:0;border:0;background:#191919;font-family:'Segoe UI',Arial,sans-serif}
+.notes-content .word35 .word-ribbon-head{background:#0d0d0d}
+.notes-content .word35 .word-tabs{background:#0d0d0d;padding:0 6px;gap:4px;min-height:44px;height:44px;border:0;align-items:center;overflow-y:hidden;scrollbar-width:thin}
+.notes-content .word35 .word-tabs button[role=tab]{font-family:inherit;font-size:16px;line-height:20px;padding:10px 12px 8px;position:relative;background:transparent;color:#f1f1f1;box-shadow:none;border:0}
+.notes-content .word35 .word-tabs button[aria-selected=true]{font-weight:600;box-shadow:none}
+.notes-content .word35 .word-tabs button[aria-selected=true]::after{content:'';position:absolute;bottom:2px;left:12px;right:12px;height:3px;background:#80aaf0;border-radius:2px}
+.notes-content .word35 .word-tabs button[role=tab]:hover{background:#292929}
+.notes-content .word35 .word-ribbon-head #notes-toolbar{margin:0 5px 5px;border:0;background:#292929;border-radius:7px;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;box-shadow:none}
+.notes-content .word35 .word-panel{height:134px;min-height:134px;box-sizing:border-box;padding:6px 5px 5px;align-items:stretch;width:max-content;max-width:none;gap:0;overflow:visible}
+.notes-content .word35 .word-group{position:relative;min-width:0;max-width:none;padding:0 10px 19px;border-right:1px solid #545454;justify-content:flex-start;box-sizing:border-box}
+.notes-content .word35 .word-group:last-child{border-right:0}
+.notes-content .word35 .word-group>small{position:absolute;bottom:0;left:4px;right:4px;font-size:12px;line-height:15px;color:#e3e3e3;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes-content .word35 .word-controls{height:100%;min-height:0;display:flex;flex-wrap:nowrap;align-items:flex-start;align-content:flex-start;gap:4px;box-sizing:border-box}
+.notes-content .word35 .word-controls button,.notes-content .word35 .word-controls select,.notes-content .word35 .word-controls input{font-family:inherit;line-height:1.15;font-size:14px;color:#f2f2f2}
+.notes-content .word35 .word-controls button,.notes-content .word35 .word-controls button:not(:hover),.notes-content .word35 .word35-compact-trigger,.notes-content .word35 .word35-table-more{background:transparent;border:1px solid transparent;box-shadow:none;border-radius:4px;cursor:pointer}
+.notes-content .word35 .word-controls button:hover,.notes-content .word35 .word35-compact-trigger:hover,.notes-content .word35 .word35-table-more:hover{background:#414141;border-color:#646464}
+.notes-content .word35 .word-controls button:focus-visible,.notes-content .word35 .word35-compact-trigger:focus-visible{outline:2px solid #8ab4f5;outline-offset:-2px}
+.notes-content .word35 .word-controls button.word-active{background:#424242;border-color:#767676}
+.word35-icon{width:24px;height:24px;flex-shrink:0;vertical-align:middle;color:#d4d4d4}
+.notes-content .word35 .word35-command{display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:3px 4px;min-height:26px;white-space:nowrap;font-size:14px;max-width:none;line-height:1.1}
+.notes-content .word35 .word35-command.word35-large{min-width:58px;min-height:86px;padding:5px 6px 4px;flex-direction:column;justify-content:flex-start;gap:7px;align-items:center;text-align:center;white-space:normal;max-width:92px}
+.notes-content .word35 .word35-command.word35-large .word35-icon,.notes-content .word35 .word35-compact-trigger .word35-icon,.word35-select-icon>.word35-icon{width:37px;height:37px}
+.notes-content .word35 .word35-command.word35-small .word35-icon{width:22px;height:22px}
+.notes-content .word35 .word35-command.word35-only{min-width:26px;min-height:24px;padding:2px;justify-content:center}
+.notes-content .word35 .word35-command.word35-only .word35-icon{width:21px;height:21px}
+.notes-content .word35 .word35-command.word35-only .word35-command-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.word35-stack{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0}
+.word35-chevron{font-size:13px;line-height:12px;color:inherit}
+/* Home: Paste, Font, Paragraph, Styles, Editing, as in the supplied Word reference. */
+.notes-content .word35 .word-home34 .word-group[data-group="Clipboard"]{min-width:0;max-width:none;width:139px;padding-left:4px;padding-right:6px}
+.notes-content .word35 .word-home34 .word-group[data-group="Clipboard"] .word-controls{display:flex;gap:3px;align-items:flex-start}
+.notes-content .word35 .word35-clipboard-mini{display:flex;gap:1px}
+.notes-content .word35 .word35-clipboard-mini button{min-width:18px;min-height:18px;padding:0!important}
+.notes-content .word35 .word35-clipboard-mini .word35-icon{width:15px;height:15px}
+.notes-content .word35 .word-home34 .word-group[data-group="Font"]{width:350px;min-width:350px;max-width:350px;padding:0 9px 19px}
+.notes-content .word35 .word-home34 .word-group[data-group="Font"] .word-controls{display:flex;flex-direction:column;gap:3px}
+.notes-content .word35 .word-home-row{height:29px;min-height:29px;gap:2px;align-items:center}
+.notes-content .word35 .word-home-row button{min-height:28px;min-width:27px!important;padding:2px 4px!important;font-size:15px}
+.notes-content .word35 .word-font-first{height:32px;min-height:32px}
+.notes-content .word35 .word-font-picker{max-width:none;min-width:0;flex:1}
+.notes-content .word35 .word-font-picker input,.notes-content .word35 .word-font-picker button,.notes-content .word35 .notes-font-size input{background:#272727!important;border:1px solid #666!important;border-radius:4px;color:#fff;height:31px;min-height:31px;box-sizing:border-box;font-size:15px;padding:4px 6px!important}
+.notes-content .word35 .word-font-picker input{border-radius:4px 0 0 4px!important}
+.notes-content .word35 .word-font-picker button{border-left:0!important;border-radius:0 4px 4px 0!important;min-width:20px!important;width:20px;padding:0!important}
+.notes-content .word35 .notes-font-size{font-size:0;gap:0}
+.notes-content .word35 .notes-font-size input{width:65px}
+.notes-content .word35 .word35-underline-select{width:17px;min-width:17px!important;color:transparent!important;background:transparent!important;border:0!important;padding:0!important;appearance:auto}
+.notes-content .word35 .word35-underline-select option{color:#eee;background:#262626}
+.notes-content .word35 .word35-case-select{width:49px;min-width:49px;background:transparent!important;border:1px solid transparent!important;padding:2px!important}
+.notes-content .word35 .word-controls input[type=color]{height:24px;width:25px;padding:0;border:0;background:transparent}
+.notes-content .word35 .word35-launcher{position:absolute;right:5px;bottom:0;font:14px/15px 'Segoe UI',Arial,sans-serif;padding:0 3px;color:#ddd;border:0;background:transparent;z-index:1;cursor:pointer}
+.notes-content .word35 .word35-compact{width:93px;min-width:93px!important;max-width:93px!important;align-items:center;padding:0 4px 19px}
+.notes-content .word35 .word35-compact-trigger{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;color:#eee;font:14px/1.1 'Segoe UI',Arial,sans-serif;width:100%;height:100%;padding:5px 2px}
+.notes-content .word35 .word35-compact-trigger[aria-expanded=true]{background:#454545;border-color:#666}
+.notes-content .word35 .word35-compact .word-controls[popover]:not(:popover-open){display:none!important}
+.notes-content .word35 .word35-flyout[popover]:popover-open{position:fixed;inset:auto;margin:0;z-index:9999;min-width:200px;width:max-content;max-width:min(360px,calc(100vw - 12px));max-height:calc(100dvh - 12px);height:auto;padding:10px;overflow:auto;background:#292929;border:1px solid #666;border-radius:5px;box-shadow:0 8px 26px #000a;color:#eee;display:flex!important;flex-direction:column;align-items:stretch;gap:5px}
+.notes-content .word35 .word35-flyout .word-home-row{height:auto;min-height:29px;flex-wrap:wrap}
+.notes-content .word35 .word35-flyout button,.notes-content .word35 .word35-flyout select{font-size:13px;min-height:28px;color:#eee;border:1px solid #555;background:#292929;border-radius:3px;padding:4px 8px}
+.notes-content .word35 .word35-flyout button:hover{background:#444}
+.notes-content .word35 .word35-flyout .word-style-preview{min-height:38px!important}
+.notes-content .word35 .word35-table-popover:not(:popover-open){display:none!important}
+/* Native selects remain keyboard-accessible; the icon is the visible affordance. */
+.word35-select-icon{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:54px;padding:5px 3px;cursor:pointer;color:#eee;font:14px/1.1 'Segoe UI',Arial,sans-serif}
+.notes-content .word35 .word35-select-icon select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0!important;min-width:0!important;max-width:none!important}
+.word35-select-icon:hover,.word35-select-icon:focus-within{background:#414141;border-radius:4px;outline:1px solid #666}
+.word35-select-icon select option{color:#eee;background:#292929}
+.notes-content .word35 .word-home-row .word35-select-icon{flex-direction:row;gap:1px;padding:2px;min-width:29px;max-width:38px;height:28px}
+.notes-content .word35 .word-home-row .word35-select-icon .word35-icon{width:23px;height:23px}
+.notes-content .word35 .word-home-row .word35-select-icon .word35-select-caption:empty{display:none}
+/* Other tabs: preserve group order, top aligned mixed large/small controls. */
+.notes-content .word35 .word-panel[data-tab="Insert"] .word-group{min-width:0;max-width:none;width:auto}
+.notes-content .word35 .word-panel[data-tab="Insert"] :is([data-group="Pages"],[data-group="Header & footer"],[data-group="Links & text"],[data-group="Symbols"]) .word-controls{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px}
+.notes-content .word35 .word-panel[data-tab="Insert"] [data-group="Tables"] .word-controls{display:flex;flex-direction:column;align-items:center;gap:0}
+.notes-content .word35 .word-panel[data-tab="Insert"] [data-group="Tables"] #notes-table{display:flex;flex-direction:column;min-height:77px;max-width:none;justify-content:flex-start}
+.notes-content .word35 .word-panel[data-tab="Insert"] [data-group="Tables"] #notes-table .word35-icon{width:37px;height:37px}
+.notes-content .word35 .word35-table-more{width:100%;height:19px;color:#eee;font-size:15px;padding:0}
+.notes-content .word35 .word-panel[data-tab="Insert"] .word-group[data-group="Text"] .word-controls{flex-wrap:wrap;max-width:205px;gap:1px;align-content:flex-start}
+.notes-content .word35 .word-panel[data-tab="Insert"] .word-group[data-group="Text"] .word35-large{min-height:85px;float:left}
+.notes-content .word35 .word-panel[data-tab="Design"] [data-group="Document themes"] .word-controls{align-items:flex-start;gap:4px}
+.notes-content .word35 .word-panel[data-tab="Design"] .word-theme-tile{min-width:99px;max-width:99px;border:1px solid transparent;padding:3px;gap:3px;font-size:11px}
+.notes-content .word35 .word-theme-paper{width:90px;height:74px;padding:5px;box-sizing:border-box;font-size:13px;line-height:1.2;gap:2px}
+.notes-content .word35 .word-theme-paper small{font-size:9px!important}.notes-content .word35 .word-theme-paper i{font-size:7px;line-height:1.2;white-space:normal;text-align:left;font-style:normal}
+.notes-content .word35 .word-panel[data-tab="Design"] [data-group="Document formatting"] .word-controls{flex-direction:column;gap:4px;width:220px;align-items:stretch}
+.word35-design-font-label{display:flex;align-items:center;gap:5px;font-size:13px}.word35-design-font-label .word35-icon{width:21px;height:21px}
+.word35-color-control{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:5px;color:#eee;font:14px/1.1 'Segoe UI',Arial,sans-serif;cursor:pointer;min-width:65px}
+.word35-color-control .word35-icon{width:37px;height:37px}
+.notes-content .word35 .word35-color-control input{width:28px;height:18px}
+.notes-content .word35 .word-panel[data-tab="Layout"] [data-group="Paragraph"] .word-controls,.notes-content .word35 .word-panel[data-tab="Layout"] [data-group="View"] .word-controls{flex-direction:column;gap:2px;align-items:stretch}
+.notes-content .word35 .word-panel[data-tab="Layout"] [data-group="View"] .word-controls{display:grid;grid-template-columns:repeat(2,minmax(75px,1fr));align-content:start}
+.notes-content .word35 .word-panel[data-tab="Layout"] [data-group="View"] .word-controls button{font-size:12px;min-height:26px}
+.notes-content .word35 .word-panel[data-tab="Review"] [data-group="Proofing"] .word-controls{max-width:220px;flex-wrap:wrap}
+.notes-content .word35 .word-panel[data-tab="Networking"] .word-controls{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,30px);gap:2px 7px}
+.notes-content .word35 .word-panel[data-tab="Networking"] .word-controls select{max-width:150px}
+.notes-content .word35 .word-tabs #word-share,.notes-content .word35 .word-tabs .word35-tab-comments{display:flex;align-items:center;gap:5px;flex-shrink:0;min-height:33px;padding:4px 8px;font-size:15px;font-weight:400;border-radius:4px}
+.notes-content .word35 .word-tabs #word-share{background:#568ce1;color:#101721;border:1px solid #669aeb}
+.notes-content .word35 .word-tabs #word-share .word35-icon{color:#10213d;width:21px;height:21px}
+.notes-content .word35 .word-tabs .word35-tab-comments{background:#272727;border:1px solid #777;color:#eee}
+.notes-content .word35 .word-tabs .word35-tab-comments .word35-icon{width:20px;height:20px}
+.word35-ribbon-options{position:relative;width:28px;height:32px;display:grid;place-items:center;flex:none;color:#eee;font-size:18px;margin-right:3px;border-radius:3px}
+.word35-ribbon-options:hover,.word35-ribbon-options:focus-within{background:#343434;outline:1px solid #666}
+.notes-content .word35 .word35-ribbon-options select{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer;max-width:none}
+.notes-content .word35 .word35-ribbon-options select option{background:#292929;color:#eee}
+.notes-content .word35 .notes-document-layout{background:#202020}
+.notes-content .word35 #notes-paper-wrap{background:#202020}
+.notes-content .word35 #notes-editor:not(.word-paper-light):not([style*="background-color"]){background:#303030}
+.notes-content .word35[data-ribbon-mode=auto] .word-ribbon-reveal{background:#111;border-color:#353535}
+.notes-content .word35[data-ribbon-mode=auto] .word-tabs{top:30px;height:44px}
+.notes-content .word35[data-ribbon-mode=auto] #notes-toolbar{top:74px;margin:0 5px;right:0;left:0}
+/* File Backstage: desktop title strip, Word-like navigation and real local documents. */
+.word-backstage33[open]:has(.word35-file-header){grid-template-rows:50px minmax(0,1fr);grid-template-columns:190px minmax(0,1fr)}
+.word35-file-header{grid-column:1/-1;background:#0d0d0d;display:flex;align-items:center;gap:16px;padding:0 18px;font:14px 'Segoe UI',Arial,sans-serif;color:#eee}
+.word35-file-header img{width:23px;height:28px;object-fit:contain}
+.word-backstage33 nav{padding-top:8px;gap:3px;background:#0d0d0d}
+.word-backstage33 nav button{min-height:44px;font-size:14px;padding:10px 18px;gap:12px}
+.word-backstage33 nav button .word35-icon{width:23px;height:23px;color:#eee}
+.word-backstage33 nav button.selected{background:#111;color:#92bafa;outline:1px solid #e8e8e8;outline-offset:-2px;box-shadow:inset 4px 0 #83b1f5}
+.word-backstage33 nav button.selected .word35-icon{color:#92bafa}
+.word-backstage33 nav button[aria-label=Back]{margin-bottom:5px;min-height:40px}
+.word-backstage33 nav button[aria-label=Options]{margin-top:auto}
+.word-backstage33 section{background:#171717;padding:32px clamp(20px,4.2vw,80px);gap:22px}
+.word-backstage33 section h2{font-size:23px;font-weight:600;margin:0}
+.word-backstage33 .word-file-tiles{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;max-width:1000px;margin:4px 0 24px}
+.word-backstage33 .word-file-tile{border:0;background:transparent;padding:4px 14px;min-width:125px;max-width:190px;gap:12px;align-items:center}
+.word-backstage33 .word-file-paper{width:86px;height:112px;background:#fff;border:1px solid #888;border-radius:0;box-shadow:0 1px 5px #0006;color:#242424;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;gap:9px}
+.word-backstage33 .word35-cover-paper{border-left:10px solid #315a93;padding:6px;text-align:center}.word35-cover-paper .word35-icon,.word35-open-paper .word35-icon{color:#315a93;width:37px;height:37px}.word35-open-paper{border-bottom:15px solid #315a93!important}
+.word-backstage33 .word-file-tile strong{font-size:14px;font-weight:600;white-space:normal}
+.word-backstage33 .word-file-filters button{border:1px solid #666;border-radius:20px;padding:7px 15px;background:#292929;color:#eee}.word-backstage33 .word-file-filters button.selected{background:#568ce1;border-color:#568ce1;color:#0c1320}
+.word-backstage33 .word-file-filters input{border:1px solid #666;border-radius:6px;background:#292929;padding:9px 14px;min-width:160px;max-width:550px;flex:1}
+.word-backstage33 .word-file-card{border:2px solid #666;border-radius:8px;padding:6px!important;gap:8px;background:#282828}.word-backstage33 .word-file-card strong{padding:9px 7px 0}.word-backstage33 .word-file-preview{min-height:145px;max-height:200px;line-height:1.6}
+@media(max-width:680px){.word-backstage33[open]:has(.word35-file-header){grid-template-columns:108px minmax(0,1fr)}.word-backstage33 nav button{padding:8px 5px;font-size:12px;gap:4px}.word-backstage33 nav button .word35-icon{width:17px;height:17px}.word-backstage33 section{padding:16px}.word-backstage33 .word-file-tiles{gap:8px}}
+/* Follow-up visual corrections after screenshot inspection. */
+.notes-content .word35 .word-home34 .word-group[data-group="Clipboard"]{width:139px;padding-right:8px}
+.notes-content .word35 .word35-clipboard-mini{gap:0;justify-content:center}
+.notes-content .word35 .word35-clipboard-mini button{min-width:16px;width:16px;flex-shrink:0}
+.notes-content .word35 .word35-clipboard-mini .word35-icon{width:13px;height:13px}
+.notes-content .word35 .word-panel[data-tab="Insert"] .word-group[data-group="Text"] .word-controls{flex-wrap:nowrap;max-width:none;gap:4px}
+.notes-content .word35 .word-panel[data-tab="Insert"] .word-group[data-group="Text"] .word35-stack{gap:0}
+.notes-content .word35 .word-panel[data-tab="Insert"] .word-group[data-group="Text"] .word35-small{min-height:28px;padding:2px 3px}
+.notes-content .word35 .word-panel[data-tab="Design"] [data-group="Document themes"] .word-controls{gap:3px;max-width:730px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.notes-content .word35 .word-panel[data-tab="Design"] .word-theme-tile{flex:0 0 99px}
+.notes-content .word35 .word35-status{display:flex;align-items:center;gap:18px;padding:0 12px;height:25px;min-height:25px;flex:0 0 25px;box-sizing:border-box;font:12px 'Segoe UI',Arial,sans-serif;background:#121212;color:#d4d4d4;border-top:1px solid #383838;overflow:hidden;white-space:nowrap}
+.word35-status-spacer{flex:1}.word35-status-zoom{display:flex;align-items:center;gap:4px;height:100%}.word35-status-zoom button,.word35-status-zoom select{font:12px 'Segoe UI',Arial,sans-serif;background:transparent;color:#ddd;border:0;border-radius:3px;padding:3px 6px;min-height:20px;cursor:pointer}.word35-status-zoom button:hover,.word35-status-zoom select:hover{background:#393939}.word35-status-zoom select option{background:#292929;color:#eee}.word35-status-zoom button{font-size:15px;min-width:20px}
+.smart-focus .notes-content .word35-status,.smart-no-status .notes-content .word35-status,.notes-workspace:fullscreen .word35-status{display:none!important}
+@media(max-width:680px){.word35-status-language{display:none}.notes-content .word35 .word35-status{gap:10px;padding:0 5px}}
+/* Edge-to-edge workspace and anchored font menu, not a blocking editor dialog. */
+body:has(#content.notes-content) #main{padding:0!important}
+.notes-content .word35 .word-panel[data-tab="Design"] [data-group="Document formatting"] select{max-width:none;width:100%}
+.word35-font-dropdown[open]{position:fixed;inset:auto;margin:0;width:min(440px,calc(100vw - 12px));max-height:calc(100dvh - 12px);z-index:2000;overflow:auto;box-shadow:0 10px 24px #000b;border:1px solid #666;background:#292929;color:#eee;border-radius:4px}
+.word35-font-dropdown .word-font-list{max-height:min(42vh,350px)}
+.word35-doc-thumbnail{font:10px/1.35 'Segoe UI',Arial,sans-serif;pointer-events:none;overflow:hidden;overflow-wrap:anywhere;white-space:normal;max-height:170px;color:#222;text-align:left}
+.word35-doc-thumbnail :is(h1,h2,h3,h4,h5,h6){color:#274e76;font-size:12px;margin:0 0 5px}.word35-doc-thumbnail p{font-size:10px;color:#222;margin:0 0 4px}.word35-doc-thumbnail table{border-collapse:collapse;width:100%;font-size:8px}.word35-doc-thumbnail :is(td,th){border:1px solid #aaa;padding:2px}.word35-doc-thumbnail img{max-width:100%;max-height:80px;object-fit:contain}
+.notes-content .word35 .word-panel[data-tab="Review"] [data-group="Proofing"] .word-controls{max-width:none;flex-wrap:nowrap;gap:4px}
+.notes-content .word35 .word-panel[data-tab="Review"] [data-group="Proofing"] .word35-stack select{max-width:100px;min-height:26px}
+.notes-content .word35 #notes-font-size{width:72px!important;min-width:72px!important;padding:4px 7px!important;appearance:textfield}
+.notes-content .word35 #notes-font-size::-webkit-inner-spin-button,.notes-content .word35 #notes-font-size::-webkit-outer-spin-button{appearance:none;margin:0}
+.notes-content .word35 .word35-underline-select{color:#eee!important;font-size:13px!important;appearance:none;width:15px;min-width:15px!important;cursor:pointer}
+.notes-content .word35 .word-panel[data-tab="Layout"] [data-group="Paragraph"] .word-controls{display:flex;flex-direction:row;gap:12px;align-items:flex-start}
+.word35-paragraph-col{display:flex;flex-direction:column;gap:5px;width:146px}.word35-paragraph-heading{font-size:14px;color:#ddd;margin:1px 0 2px}.word35-paragraph-field{display:flex;align-items:center;gap:4px;font-size:13px;color:#ddd;white-space:nowrap;justify-content:space-between}.notes-content .word35 .word35-paragraph-field input{width:65px;min-width:65px;max-width:65px;background:#242424;border:1px solid #656565;border-radius:4px;padding:4px 5px;min-height:27px;height:27px;box-sizing:border-box;font-size:14px}.word35-unit{font-size:12px;color:#ccc;min-width:17px}.word35-doc-thumbnail{contain:layout paint;position:relative}
+.word-backstage33 .word-file-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;gap:clamp(12px,4vw,70px)}.word-backstage33 .word-file-card{min-height:220px}.word-backstage33 .word-file-preview{height:170px}.word-backstage33 .word-file-icon{background:transparent;color:#9dc8fb}.word-backstage33 .word-file-icon .word35-icon{width:26px;height:26px}.word35-file-columns{display:flex;justify-content:space-between;padding:0 40px 8px 8px;font-size:13px;color:#c5c5c5;border-bottom:1px solid #494949}.word-backstage33 .word-file-list{margin-top:-22px}.word-backstage33 .word-file-preview{contain:layout paint;position:relative}
+@media(max-width:900px){.word-backstage33 .word-file-cards{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}}
