@@ -331,7 +331,6 @@ body .inventory-scroll{scrollbar-width:thin}
 
 .group-nickname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#b7b3bf;font-size:11px;overflow-wrap:anywhere}.group-nickname strong{color:#e6e0eb}.group-nickname button{background:transparent;color:#c8b2d2;border:1px solid #5a5264;border-radius:6px;padding:3px 7px;cursor:pointer}
 
-/* Group controls: separate, muted blue workspace overlay */
 #group-toggle{border-color:#506a7c;background:#2b343e;color:#e2e9ef;gap:9px}
 #group-toggle:hover,#group-toggle.opened{background:#334451;border-color:#7392a6}
 #group-toggle svg{width:20px;height:20px;color:#94bdcf;background:#344653;border:1px solid #506c7e;border-radius:7px;padding:4px;box-sizing:content-box;flex:none}
@@ -359,12 +358,10 @@ body .inventory-scroll{scrollbar-width:thin}
 #sidebar:has(.admin-dock:not([hidden])) .group-overlay{bottom:213px}
 @media(max-width:540px){#sidebar:has(.admin-dock:not([hidden])) .group-overlay{bottom:203px}}
 
-/* Primary DevDen wordmark opens the admin sign-in, independent of logo collapse. */
 #sidebar .brand-name .brand-wordmark{display:block;appearance:none;border:0;background:transparent;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:left;cursor:pointer;border-radius:4px}
 #sidebar .brand-name .brand-wordmark:hover{color:#c5dced}
 #sidebar .brand-name .brand-wordmark:focus-visible{outline:2px solid #85b8d2;outline-offset:4px}
 
-/* Compact admin sign-in; full dashboard retains the wider layout. */
 .admin-modal:has(#admin-form){width:min(355px,calc(100vw - 30px));max-width:calc(100vw - 30px)}
 .admin-modal:has(#admin-form) .admin-body{padding:16px;gap:10px}
 .admin-modal:has(#admin-form) header{padding:12px 16px}
@@ -372,7 +369,6 @@ body .inventory-scroll{scrollbar-width:thin}
 .admin-demo-badge{display:inline-block;margin-left:8px;padding:2px 6px;border:1px solid #668299;border-radius:5px;color:#c8ddeb;font-size:10px;letter-spacing:.06em}
 .admin-modal button:disabled{opacity:.45;cursor:not-allowed}
 
-/* Compact group administration dashboard */
 .admin-modal:has(.admin-dashboard){width:min(760px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
 .admin-dashboard{display:flex;flex-direction:column;gap:12px;min-width:0}
 .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -446,7 +442,6 @@ body .inventory-scroll{scrollbar-width:thin}
 .template-group-transfer button{min-width:0;white-space:normal}
 .template-group-chooser{grid-column:1/-1}
 @media(max-width:440px){.toolkit-export-choices:has(#project-import),.template-group-transfer{grid-template-columns:1fr 1fr}}
-/* Live collaboration states */
 #group-toggle.group-error-state{border-color:#d46b72;background:#4b303a}
 #group-toggle.group-error-state .group-status-dot{background:#fa7479}
 #group-toggle.group-reconnecting-state{border-color:#b68c4c}
@@ -461,7 +456,6 @@ body .inventory-scroll{scrollbar-width:thin}
 .topo-duplicate-dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .topo-duplicate-dialog button{background:#314b60;color:#fff;border:1px solid #648398;border-radius:7px;padding:7px 12px;cursor:pointer}
 
-/* Integrated live collaboration indicators. Palette is supplied by TOPO_PALETTE. */
 #group-toggle .group-display-stack{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
 #group-toggle .group-subtitle{display:block;font-size:10px;font-weight:500;color:#75caa4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #group-toggle .group-subtitle[hidden]{display:none}
@@ -524,7 +518,6 @@ body:has(#topo-board) #topo-board{touch-action:pan-x pan-y}
 #devden-sketch-tools button{padding:9px 12px;border-radius:6px;background:#594667;border:1px solid #937da0;color:white;touch-action:manipulation}
 #template-list-import,#template-list-export{background:#554766!important;border:1px solid #9d83ad!important;color:white!important;font-weight:600}
 
-/* Topology interaction: empty canvas never pans; navigation stays on scrollbars. */
 body:has(#topo-board) .topo-viewport{touch-action:none!important;overscroll-behavior:contain}
 #topo-board{touch-action:none!important}
 #topo-board .topo-zone{pointer-events:none}
@@ -545,21 +538,17 @@ body:has(#topo-board) #topo-board .topo-node:active,body:has(#topo-board) #topo-
 #devden-sketch-tools button{padding:4px 7px!important;min-height:24px!important;font-size:11px!important}
 @media(max-width:950px){body:has(#topo-board) .topo-toolbar{max-height:none!important;overflow:visible!important}body:has(#topo-board) .topo-toolbar>button{min-width:fit-content}}
 
-/* Device drag must win over browser gestures and overlapping LAN/cable layers. */
 #topo-board .topo-node, #topo-board .topo-note{touch-action:none!important;pointer-events:auto!important;cursor:grab!important}
 #topo-board .topo-node input[readonly],#topo-board .topo-note textarea[readonly]{pointer-events:none!important}
 #topo-board .topo-node:active,#topo-board .topo-note:active{cursor:grabbing!important}
 
-/* Direct selection movement: browser must never scroll/pan or drag a native control while touching topology. */
 body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo-board .topo-node *, #topo-board .topo-note, #topo-board .topo-note *{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
 #topo-board .topo-node, #topo-board .topo-note{pointer-events:auto!important;cursor:grab!important;}
 #topo-board .topo-node input[readonly], #topo-board .topo-note textarea[readonly]{pointer-events:none!important;}
 #topo-board .topo-node.selected{outline:2px solid #e1afe2!important;outline-offset:2px;}
 
-/* Desktop-style selection rectangle, positioned in board coordinates. */
 #topo-board .topo-marquee{position:absolute;z-index:100;pointer-events:none;border:1px solid #c9a2e4;background:rgba(179,124,223,.18);box-shadow:0 0 0 1px rgba(201,162,228,.25) inset;}
 
-/* Collaborative topology QoL: the middle mouse button pans locally. */
 #topo-viewport.topo-middle-panning, #topo-viewport.topo-middle-panning * { cursor: grabbing !important; user-select: none !important; }
 .topo-search-box { display: inline-flex; gap: 5px; align-items: center; min-width: 155px; }
 .topo-search-box input { min-width: 105px; max-width: 190px; width: clamp(110px, 11vw, 180px); font: inherit; font-size: 12px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border, #3d4857); background: var(--panel, #202938); color: inherit; }
@@ -568,7 +557,6 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 .topo-search-feedback { display: inline-flex; font-size: 12px; opacity: .76; margin-left: 8px; }
 @media (max-width: 720px) { .topo-search-box { min-width: unset; } .topo-search-box input { width: 110px; } }
 
-/* Topology interaction refinements */
 #topo-board .topo-link-wrap{z-index:25;pointer-events:none}
 #topo-board .topo-link-wrap .topo-wire-input:not(:placeholder-shown),#topo-board .topo-link-wrap.selected .topo-wire-input{pointer-events:auto}
 #topo-board .topo-link-wrap .topo-wire-input{box-shadow:0 0 0 2px #172638}
@@ -581,32 +569,26 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #devden-sketch-colors .devden-color-swatch{width:19px;height:19px;min-width:19px;padding:0;border:2px solid #454b56;border-radius:50%;box-sizing:border-box}
 #devden-sketch-colors .devden-color-swatch.selected{outline:2px solid #d5dce6;outline-offset:1px}
 
-/* Board-anchored sketch ink travels with topology pan and zoom. */
 #devden-topo-ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:hidden}
 
-/* Sketch history controls share the Draw shortcut without another menu. */
 #devden-sketch-undo,#devden-sketch-redo{position:absolute;top:13px;z-index:30;width:28px;height:28px;border:1px solid #796988;border-radius:7px;background:#382d42;color:#f3d2ee;font-size:19px;line-height:1;cursor:pointer}
 #devden-sketch-undo{right:50px}
 #devden-sketch-redo{right:82px}
 #devden-sketch-undo:disabled,#devden-sketch-redo:disabled{opacity:.32;cursor:default}
 
-/* Header: all drawing-only controls grouped beside the pencil. */
 #sidebar header #devden-sketch-undo,
 #sidebar header #devden-sketch-redo{top:5px;right:auto;width:25px;height:25px;min-width:25px;min-height:25px;padding:0;line-height:23px;font-size:18px;border-radius:6px;z-index:35;box-shadow:0 2px 6px #0006}
 #sidebar header #devden-sketch-undo{left:35px}
 #sidebar header #devden-sketch-redo{left:65px}
-/* Rounder palette, with clearly defined circular color choices. */
 #devden-sketch-tools{border-radius:15px!important;padding:7px 9px!important;gap:8px!important}
 #devden-sketch-colors{gap:7px;align-items:center}
 #devden-sketch-colors .devden-color-swatch{width:24px;height:24px;min-width:24px;min-height:24px;border-radius:999px!important;border:2px solid #343441;box-shadow:0 1px 3px #0005;cursor:pointer}
 #devden-sketch-colors .devden-color-swatch.selected{outline:2px solid #f7e7ff;outline-offset:2px}
 #devden-sketch-tools button:not(.devden-color-swatch){border-radius:10px!important}
 
-/* Wire labels: compact by default, with legible text and a precise click target. */
 #topo-board .topo-wire-input{height:24px;min-width:38px;font-size:11px;line-height:17px;padding:2px 6px;box-shadow:0 0 0 1px #172638}
 #topo-board .topo-link-wrap{min-height:26px}
 
-/* Precise hitboxes: no invisible 12px halo stealing nearby selections. */
 #topo-board .topo-node::before,#topo-board .topo-note::before{pointer-events:none!important;content:none!important}
 #topo-board .topo-note{box-sizing:border-box;max-width:none}
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror){min-width:105px;min-height:58px;padding:5px;display:flex;overflow:hidden}
@@ -618,26 +600,20 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #topo-board .topo-link-wrap .topo-wire-input{pointer-events:auto!important;box-shadow:none!important}
 #topo-board .topo-link-wrap .topo-wire-input:placeholder-shown:not(:focus){pointer-events:none!important}
 
-/* Compact, adjustable sketch pen width. */
 #devden-sketch-tools .devden-pen-size{display:flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap;color:#f7e5ff}
 #devden-pen-size{width:74px;min-width:62px;accent-color:#c995dc;cursor:pointer}
 #devden-pen-size-value{min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
 
-/* Directly editable cable labels: targets never vanish when the field is empty. */
 #topo-board .topo-link-wrap{pointer-events:none!important}
 #topo-board .topo-link-wrap .topo-wire-input,#topo-board .topo-link-wrap .topo-wire-input:placeholder-shown:not(:focus){pointer-events:auto!important}
 #topo-board .topo-link-wrap .topo-wire-input:placeholder-shown:not(:focus){opacity:.4}
 #topo-board .topo-link-wrap.selected .topo-wire-input:placeholder-shown,#topo-board .topo-link-wrap .topo-wire-input:focus{opacity:1}
-/* Text boxes may shrink to a single line; precise resize handle remains. */
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror){min-width:52px;min-height:28px}
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror) textarea{font-size:11px;line-height:15px;padding:2px 3px}
 
-/* Wire label visibility: blank fields appear only on their selected wire or during edit.
-   Their invisible placeholders must not intercept device clicks. */
 #topo-board .topo-link-wrap:not(.selected) .topo-wire-input:placeholder-shown:not(:focus){opacity:0!important;pointer-events:none!important}
 #topo-board .topo-link-wrap.selected .topo-wire-input:placeholder-shown,#topo-board .topo-link-wrap .topo-wire-input:focus{opacity:1!important;pointer-events:auto!important}
 
-/* Compact three-row drawing popover under the header pencil. */
 #devden-sketch-tools:not([hidden]){
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   width:var(--devden-sketch-panel-width,310px)!important;max-width:var(--devden-sketch-panel-width,calc(100vw - 16px))!important;
@@ -654,7 +630,6 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #devden-sketch-tools .devden-pen-size input{flex:1;min-width:0;width:auto;accent-color:#c995dc}
 #devden-sketch-tools .devden-pen-size output{width:23px;min-width:23px;text-align:right;font-variant-numeric:tabular-nums}
 
-/* Topology stickies share the Notes palette and stay freely movable/resizable. */
 #topo-board .topo-note.topo-sticky{background:var(--topo-sticky-bg,#f1f1ed);border-color:var(--topo-sticky-border,#c4c9ca);color:#243348}
 #topo-board .topo-sticky-troubleshooting{--topo-sticky-bg:#fff2db;--topo-sticky-border:#e1be7d}
 #topo-board .topo-sticky-error{--topo-sticky-bg:#ffe7e9;--topo-sticky-border:#dca1a6}
@@ -665,7 +640,6 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #topo-board .topo-sticky-heading{border-bottom:1px solid #3443;padding-bottom:4px}
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror) textarea{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;resize:none}
 
-/* Topology stickies mirror the dark, color-accented Notes sticky cards. */
 #topo-board .topo-note.topo-sticky{
  --sticky-color:#929ba2; background:color-mix(in srgb,var(--sticky-color) 9%,#35333b)!important;
  border:1px solid color-mix(in srgb,var(--sticky-color) 35%,#605969)!important;
@@ -684,32 +658,25 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #topo-board .topo-sticky-title::placeholder,#topo-board .topo-sticky textarea::placeholder{color:#978e9d;opacity:.8}
 #topo-board .topo-sticky textarea{flex:1;min-height:20px;height:100%;padding:1px 0;font:12px/1.55 'Segoe UI',sans-serif;color:#ebe6ef;overflow:auto;resize:none}
 #topo-board .topo-sticky-resize{background:linear-gradient(135deg,transparent 55%,var(--sticky-color) 55%)}
-/* Nested sticky picker in Insert, without six competing top-level actions. */
 .topo-sticky-picker{position:relative;width:100%}
 .topo-sticky-picker>summary{display:flex;align-items:center;list-style:none;min-height:35px;padding:7px 10px;border:1px solid #465b74;border-radius:7px;cursor:pointer;font-size:12px;color:#e3edf6;background:#2c3c51}
 .topo-sticky-picker>summary::-webkit-details-marker{display:none}
 .topo-sticky-choices{padding:5px 0 3px 8px;display:flex;flex-direction:column;gap:4px}
 .topo-sticky-picker:not([open]) .topo-sticky-choices{display:none}
 .topo-add-menu .topo-sticky-choices button{height:31px;min-height:31px;padding:5px 10px;font-size:12px}
-/* Standard writing box: natural line breaks and visible auto-growth. */
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror){overflow:hidden}
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror) textarea{overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:17px;resize:none}
 
-/* Match the Notes tab: a single native sticky dropdown inside Insert. */
 .topo-add-menu #topo-sticky-kind{display:block;width:100%;min-height:36px;box-sizing:border-box;background:#2c3c51;color:#e3edf6;border:1px solid #465b74;border-radius:7px;padding:7px 9px;font:inherit;cursor:pointer}
-/* A topology writing box should only break at explicit line breaks. */
 #topo-board .topo-note:not(.topo-sticky):not(.topo-chart-mirror) textarea{white-space:pre!important;overflow-wrap:normal!important;word-break:normal!important;overflow-x:auto!important;overflow-y:hidden!important;line-height:17px!important}
 
-/* Collaborative ownership: unavailable objects must look unavailable, not broken. */
 .topo-node.devden-remote-lock,.topo-note.devden-remote-lock,.topo-zone.devden-remote-lock{cursor:not-allowed!important}
 .topo-node.devden-remote-lock input,.topo-note.devden-remote-lock textarea{cursor:not-allowed!important}
 
-/* A selection is visible presence, not an exclusive edit lock. */
 #topo-board .devden-remote-selected{outline:1px dashed var(--collab-color,#ad89c9)!important;outline-offset:1px}
 #topo-board .devden-remote-selected .devden-collab-tag{opacity:.9}
 #topo-board .devden-remote-lock{cursor:default!important}
 
-/* Topology stacking: connections < LAN/port captions < devices. */
 #topo-board .topo-links{z-index:2}
 #topo-board .topo-zone{z-index:3}
 #topo-board .topo-labels{z-index:4}
@@ -718,14 +685,12 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #topo-board .topo-node input.topo-readonly,
 #topo-board .topo-zone input.topo-readonly{caret-color:transparent;user-select:none}
 
-/* Minimal wire-routing endpoint: normal pointer/selection/drag behavior, no hardware box. */
 #topo-board .topo-node.topo-route-node{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;outline:none;display:flex;align-items:center;justify-content:center;z-index:18}
 #topo-board .topo-route-node .topo-route-dot{display:block;width:10px;height:10px;border-radius:50%;background:#cad6e6;box-shadow:0 0 0 1px #203042;pointer-events:none}
 #topo-board .topo-route-node.selected .topo-route-dot,#topo-board .topo-route-node:focus-visible .topo-route-dot{box-shadow:0 0 0 3px #e1afe2,0 0 0 5px #8b4c91}
 #topo-board .topo-route-node.connecting .topo-route-dot{background:#76d1b0;box-shadow:0 0 0 4px #76d1b055}
 #topo-board .topo-route-node.locked .topo-route-dot{opacity:.65}
 
-/* Compact device category tabs; the type picker remains keyboard-friendly. */
 .topo-device-picker{gap:6px}
 .topo-device-picker #topo-device-type{width:150px;max-width:24vw}
 .topo-device-tabs{display:flex;gap:2px;padding:2px;background:#162638;border:1px solid #48556b;border-radius:7px}
@@ -734,7 +699,6 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 .topo-device-tabs button:focus-visible{outline:2px solid #c5a2d4;outline-offset:2px}
 @media(max-width:850px){.topo-device-picker{flex-wrap:wrap}.topo-device-picker #topo-device-type{max-width:150px}.topo-device-tabs button{padding:3px 6px}}
 
-/* Tool feedback: distinct cursor and unmistakable state without modal hints. */
 #topo-viewport.topo-wiring-active,
 #topo-viewport.topo-wiring-active #topo-board,
 #topo-viewport.topo-wiring-active #topo-board .topo-node,
@@ -744,7 +708,6 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #devden-sketch-tools .devden-sketch-modes button{flex:1;white-space:nowrap}
 #devden-sketch-tools .devden-sketch-modes button.active{background:#65456f!important;border-color:#d8a6e4!important;color:white!important}
 
-/* Keep Draw controls within the sidebar rather than covering Topology. */
 #devden-sketch-tools:not([hidden]){min-width:0!important;max-width:none!important;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 90px);padding:10px!important;gap:10px!important}
 #devden-sketch-tools .devden-sketch-palette{flex-wrap:wrap;justify-content:space-between}
 #devden-sketch-tools .devden-sketch-palette .devden-color-swatch{flex:0 0 28px;width:28px;height:28px;min-width:28px;min-height:28px}
@@ -755,13 +718,11 @@ body:has(#topo-board) .topo-viewport, #topo-board, #topo-board .topo-node, #topo
 #devden-sketch-tools.devden-sketch-narrow .devden-pen-size input{flex:1 1 100%;order:3}
 #devden-sketch-tools.devden-sketch-narrow .devden-sketch-modes button{white-space:normal;min-width:0}
 
-/* Sidebar Draw: sidebar measurements win over older fixed-width popover rules. */
 #devden-sketch-tools:not([hidden]){width:var(--devden-sketch-panel-width,310px)!important;max-width:var(--devden-sketch-panel-width,calc(100vw - 16px))!important;min-width:0!important;box-sizing:border-box!important}
 #devden-sketch-tools .devden-sketch-palette{justify-content:flex-start;gap:7px;flex-wrap:wrap}
 #devden-sketch-tools .devden-sketch-modes button{min-width:0;white-space:normal}
 
 
-/* Consolidated topology toolbar: one source of truth, no competing overrides. */
 body:has(#topo-board) .topo-toolbar{display:flex;flex-flow:row wrap;align-items:center;align-content:flex-start;justify-content:flex-start;gap:5px;margin:0 0 8px;padding:5px;width:100%;max-height:none;min-width:0;overflow:visible;border:1px solid #3d4651;border-radius:10px;background:#242831;box-sizing:border-box}
 body:has(#topo-board) .topo-toolbar>.topo-toolbar-group{display:inline-flex;align-items:center;flex:0 0 auto;flex-wrap:nowrap;gap:4px;max-width:100%;padding:3px;border:1px solid #465262;border-radius:7px;background:#2a3038;white-space:nowrap;box-sizing:border-box;min-width:0;margin:0}
 body:has(#topo-board) .topo-toolbar-group[data-section="workspace"]{background:#293638;border-color:#435657}
@@ -800,8 +761,6 @@ body:has(#topo-board) .topo-toolbar input:focus-visible,body:has(#topo-board) .t
 body:has(#topo-board) .topo-toolbar #topo-add-zone,body:has(#topo-board) .topo-toolbar #topo-fullscreen{margin:0}
 @media(max-width:730px){body:has(#topo-board) .topo-toolbar>.topo-toolbar-group{flex-wrap:wrap;white-space:normal}}
 
-/* Topology canvas owns this stable view switch. The switch is INSIDE the viewport
-   border, so it never creates an extra row or a gap above the drawing surface. */
 body:has(#topo-board) .topo-toolbar{margin-bottom:4px}
 body:has(#topo-board) .topo-canvas-shell{
  position:relative;display:flex;flex:1 1 0;min-width:0;min-height:0;
@@ -829,7 +788,6 @@ body:has(#topo-board) .topo-canvas-view-switch button:hover:not(.selected){backg
 body:has(#topo-board) .topo-canvas-view-switch button:focus-visible{outline:2px solid #c9a7d8;outline-offset:2px}
 @media(max-width:500px){body:has(#topo-board) .topo-canvas-view-switch{top:8px;left:8px}body:has(#topo-board) .topo-canvas-view-switch button{padding:4px 9px;font-size:11px}}
 
-/* Concept C: low-noise unified toolbar; existing handlers and IDs remain unchanged. */
 body:has(#topo-board) .topo-toolbar.topo-concept-c{display:flex;flex-flow:row wrap;align-items:center;align-content:flex-start;justify-content:flex-start;gap:4px;row-gap:5px;padding:5px;margin:0 0 4px;border:1px solid #39424d;border-radius:10px;background:#232730;overflow:visible;min-height:0}
 body:has(#topo-board) .topo-concept-c>.topo-toolbar-group{padding:2px;gap:3px;border-color:transparent;border-radius:7px;background:#2b323b;flex:0 0 auto;box-shadow:none;min-height:0}
 body:has(#topo-board) .topo-concept-c .topo-toolbar-group[data-section="workspace"]{background:#28383a}
@@ -865,7 +823,6 @@ body:has(#topo-board) .topo-concept-c .topo-toolbar-group[data-section="insert"]
 body:has(#topo-board) .topo-concept-c #topo-duplicate-lan:disabled{opacity:.36}
 @media(max-width:740px){body:has(#topo-board) .topo-toolbar.topo-concept-c{gap:4px}body:has(#topo-board) .topo-concept-c>.topo-toolbar-group{max-width:100%;flex-wrap:wrap}}
 
-/* Compact, persistent Devices menu: menu rows do not inherit main toolbar sizing. */
 body:has(#topo-board) .topo-concept-c .topo-devices-menu .topo-menu-panel{
  width:194px;min-width:194px;max-width:min(194px,calc(100vw - 24px));
  padding:7px;gap:2px;max-height:min(440px,75vh);overflow-y:auto;
@@ -890,19 +847,15 @@ body:has(#topo-board) .topo-concept-c .topo-devices-menu .topo-menu-panel>button
 body:has(#topo-board) .topo-concept-c .topo-devices-menu .topo-menu-panel>button:focus-visible{
  background:#354b60;border-color:#58718a;color:#fff;
 }
-/* Wires behind all, routing dots below captions, normal devices on top. */
 #topo-board .topo-node.topo-route-node{z-index:3!important}
 #topo-board .topo-labels{z-index:4}
 #topo-board .topo-node:not(.topo-route-node){z-index:5}
 
-/* Free-form shared dragging: ownership markers remain, but moving is permitted.
-   Text/input fields still show the ordinary protected edit state. */
 body:has(#topo-board) #topo-board .topo-node.devden-remote-lock,
 body:has(#topo-board) #topo-board .topo-zone.devden-remote-lock,
 body:has(#topo-board) #topo-board .topo-note.devden-remote-lock{cursor:grab!important}
 
 
-/* Selection + collaboration cleanup: avoid double outlines when the local user has the item selected. */
 #topo-board .selected.devden-own-lock,#topo-board .selected.devden-remote-selected{outline-color:#e1afe2!important;outline-width:2px!important;outline-offset:2px!important;box-shadow:none!important}
 #topo-board .topo-node.devden-remote-selected,#topo-board .topo-note.devden-remote-selected{box-shadow:0 0 0 2px color-mix(in srgb,var(--collab-color,#ad89c9) 55%,transparent)!important}
 #topo-board .topo-zone.devden-remote-selected{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--collab-color,#ad89c9) 60%,transparent)!important}
@@ -910,10 +863,8 @@ body:has(#topo-board) #topo-board .topo-note.devden-remote-lock{cursor:grab!impo
 #topo-lock[data-state="locked"]{border-color:#7ab694!important}
 #topo-lock[data-state="mixed"]{border-color:#c7ab69!important}
 
-/* Native text selection inside topology notes, including sticky titles. */
 #topo-board .topo-note :is(input,textarea){pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;cursor:text!important;touch-action:auto!important}
 
-/* Compact, documentation-first workspace: shared palette across all tools. */
 :root{--bg:#181c22;--nav:#1c2229;--field:#232c34;--head:#252d35;--border:#3b4b55;--text:#e5edf1;--accent:#2c5552;--hover:#35464e}
 body{background:var(--bg)}
 #main{background:#181c22}#sidebar{background:#1c2229}
@@ -928,9 +879,7 @@ body{background:var(--bg)}
 @media(max-width:850px){.lan-workspace{grid-template-columns:minmax(0,1fr)}.lan-list-panel #lan-list{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.lan-metrics{gap:8px 10px}.lan-device-toolbar input{flex:1;min-width:125px}}@media(max-width:550px){.lan-document-body{padding:7px}.lan-metrics>div{border:0}.lan-toolbar>span{flex-basis:100%}.lan-heading h2{font-size:16px}.lan-toolbar button{flex:1}.lan-choice{min-height:46px}.lan-list-panel #lan-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lan-table td[data-lan-field]{cursor:text}.lan-table td[data-lan-field]:focus-visible{outline:2px solid #78b9ad;outline-offset:-2px}.lan-inline-status{font-size:11px;color:#a6bbc4;flex:1;min-width:110px}.lan-inline-input{min-width:70px;width:100%;padding:4px 5px!important;border:1px solid #6ab7a8!important;background:#16232a!important;color:#e4eff3!important;font-size:12px!important}.lan-inline-input.invalid{border-color:#e4a36a!important}.lan-table td:has(.lan-inline-input){padding:3px 4px}.lan-heading #lan-remove{color:#e2afad}
 
-/* Compact documentation matrix */
 .matrix-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.matrix-body{display:grid;gap:10px;padding:12px;background:#20272f;border:1px solid #35444d;border-radius:8px}.matrix-table{--lan-color:#80b8aa;overflow:auto;max-width:100%}.matrix-table table{min-width:720px}.matrix-table td:nth-child(6){white-space:nowrap;max-width:none}.matrix-table td:last-child{text-align:left}.matrix-secret{white-space:nowrap}.matrix-secret button{padding:3px 6px;min-height:25px;vertical-align:middle}.matrix-eye svg{vertical-align:middle}.matrix-body h2{font-size:15px;margin:10px 0 0}.patch-confirm p{margin:14px 0;line-height:1.5}.matrix-secret span{display:inline-block;min-width:70px}.matrix-copy{margin:0 4px}.chart-form-grid select[multiple]{min-height:90px}
-/* 3.0 project workspace: scoped styling, keeping the editor and diagrams intact. */
 .nav-section[data-nav-group="WORKSPACE"]{--section-color:#77aee5}
 .ws-layout{--ws-surface:#242a33;--ws-line:#414b59;--ws-dim:#a6b1bf;--ws-blue:#83b8e9;display:grid;gap:18px;max-width:1450px;margin:0 auto 28px;color:#e8edf4}
 .ws-hero,.ws-panel,.ws-stat{background:var(--ws-surface);border:1px solid var(--ws-line);border-radius:11px;padding:20px;min-width:0}
@@ -941,24 +890,20 @@ body{background:var(--bg)}
 .ws-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}.ws-stack{display:grid;gap:18px}.ws-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.ws-panel h2{margin:0 0 7px;font-size:19px}.ws-networks{display:grid;gap:9px;margin-top:12px}.ws-layout .ws-network{display:block;text-align:left;background:#2c3440;border-color:var(--ws-line);padding:13px;width:100%;min-width:0}.ws-network-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ws-network-head i{width:9px;height:9px;border-radius:3px;flex:none}.ws-network-head span{margin-left:auto;color:var(--ws-dim);font:12px Consolas,monospace;overflow-wrap:anywhere}.ws-network small{color:var(--ws-dim)}.ws-meter{height:5px;background:#171d25;border-radius:4px;margin:12px 0 8px;overflow:hidden}.ws-meter i{display:block;height:100%}.ws-empty{color:var(--ws-dim);padding:20px 10px;border:1px dashed var(--ws-line);border-radius:8px}.ws-actions{display:grid;gap:7px}.ws-actions button{text-align:left;color:#a6bdd8;display:flex;gap:12px}.ws-actions b{color:#e8edf4;font-weight:550}.ws-filter,.ws-inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.ws-filter label{display:flex;align-items:center;gap:8px}.ws-layout input,.ws-layout select{background:#1d2530;border:1px solid #4d5b6d;border-radius:6px;padding:10px;color:#e8edf4;max-width:100%}.ws-finding{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;padding:14px 0;align-items:start;border-top:1px solid var(--ws-line)}.ws-finding p{overflow-wrap:anywhere;margin:5px 0 0}.ws-severity{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.5px;padding-top:4px}.ws-severity.error{color:#ffaaaa}.ws-severity.warning{color:#e9c585}.ws-severity.info{color:#9bc6eb}.ws-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}.ws-form label{display:flex;flex-direction:column;gap:7px;color:var(--ws-dim)}.ws-form label[hidden]{display:none}.ws-code{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 Consolas,monospace;background:#171d25;color:#a8e1c0;padding:16px;border:1px solid var(--ws-line);border-radius:8px;min-height:220px}.ws-layout button:disabled{opacity:.45;cursor:not-allowed}.ws-layout button:focus-visible{outline:2px solid #83b8e9;outline-offset:2px}
 #ws-command{width:min(560px,92vw);background:#252c36;color:#e8edf4;border:1px solid #536173;border-radius:12px;padding:16px;box-shadow:0 20px 70px #0008}#ws-command::backdrop{background:#0008}.ws-command-head{display:flex;gap:10px}.ws-command-head input{flex:1;background:#171d25;border-radius:6px;padding:12px}#ws-command-results{display:grid;gap:5px;margin-top:14px;max-height:55vh;overflow:auto}#ws-command-results button{display:flex;justify-content:space-between;text-align:left;gap:8px}#ws-command-results small{color:#a6b1bf}#ws-command .ws-muted{font-size:11px}
 @media(max-width:1100px){.ws-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ws-columns{grid-template-columns:1fr}}@media(max-width:600px){.ws-hero{align-items:flex-start;flex-direction:column}.ws-panel,.ws-hero{padding:14px}.ws-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-form{grid-template-columns:1fr}.ws-finding{grid-template-columns:1fr auto;gap:6px}.ws-finding .ws-severity{grid-column:1/-1}.ws-heading{flex-wrap:wrap}.ws-layout{gap:12px}}
-/* 3.0 workspace surfaces */
 .tk-dialog{width:min(650px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #48566a;border-radius:14px;background:#1a222e;color:#edf2f8;padding:22px;box-shadow:0 25px 90px #0009}.tk-dialog::backdrop{background:#080e17a8;backdrop-filter:blur(3px)}.tk-modal-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}.tk-modal-head img{width:54px;height:54px;object-fit:contain}.tk-modal-head>div{flex:1;min-width:0}.tk-modal-head h2{margin:4px 0;font-size:24px}.tk-modal-head p{margin:0;color:#a5b4c7;font-size:13px}.tk-modal-head button{align-self:flex-start}.tk-welcome-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tk-welcome-actions button{display:flex;align-items:center;gap:12px;text-align:left;background:#242f3e;border:1px solid #3c4b60;border-radius:9px;padding:13px;color:#e5edf6;min-height:84px}.tk-welcome-actions button:hover,.tk-config-item:hover,.tk-step-list button:hover{border-color:#77a9db;background:#2c3d53}.tk-welcome-actions button>span:nth-child(2){flex:1}.tk-action-icon{font-size:23px;color:#8abcf5}.tk-welcome-actions small,.tk-config-item small,.tk-step-list small,.tk-port-row small,.tk-test-row small{display:block;color:#a7b6c8;margin-top:5px;font-size:12px;line-height:1.4}.tk-dialog footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}.tk-dialog footer label,.tk-check{display:flex;align-items:center;gap:8px}.tk-check input,.tk-dialog input[type=checkbox]{width:auto;accent-color:#81a8d5}.tk-guide-grid,.tk-config-grid{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.8fr);gap:18px}.tk-config-grid>div{min-width:0}.tk-step-list{display:flex;flex-direction:column;gap:7px}.tk-step-list button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;background:#202b39;border:1px solid #3c495c;border-radius:7px;color:inherit}.tk-step-list button>span:first-child{width:25px;color:#8abcf5;font-weight:bold}.tk-selected{background:#2c405a!important;border-color:#76a9d8!important}.tk-wizard-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tk-config-item{width:100%;display:block;text-align:left;margin:6px 0;padding:10px;overflow-wrap:anywhere;border:1px solid #39495c;background:#202b39;color:inherit;border-radius:6px}.tk-config-grid input:not([type=checkbox]),.tk-config-grid select,.tk-config-grid textarea,.tk-settings input:not([type=checkbox]),.tk-settings select,.tk-guide-grid input,.tk-guide-grid textarea,.tk-test-row textarea{width:100%;box-sizing:border-box;min-width:0;background:#111b28;color:#e5edf6;border:1px solid #45566b;border-radius:6px;padding:9px;font:inherit}.tk-config-grid textarea,.tk-guide-grid textarea{resize:vertical}.tk-config-grid #tk-r-cli{font-family:Consolas,monospace;font-size:13px;line-height:1.45;min-height:100px}.tk-config-grid label,.tk-guide-grid label,.tk-settings label{margin:7px 0}.tk-config-grid .tk-check,.tk-settings .tk-check{display:flex;align-items:center}.tk-config-grid .ws-inline,.tk-settings .ws-inline{flex-wrap:wrap;margin:10px 0}.tk-port-row{display:flex;align-items:center;gap:6px;border:1px solid #46566b;padding:8px;border-radius:6px;margin:6px 0}.tk-port-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.tk-test-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.5fr) minmax(120px,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #3a485a}.tk-test-row textarea{min-height:56px;resize:vertical}.tk-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tk-settings .ws-panel{min-width:0}.tk-compact #navigation button{padding-top:5px;padding-bottom:5px}.tk-compact #navigation .nav-section{margin-bottom:4px}#tk-sidebar-collapse{font-size:15px;flex-shrink:0;padding:3px 6px;min-width:24px;border-radius:4px}#sidebar.collapsed #tk-sidebar-collapse{display:none}#sidebar.collapsed #logo{cursor:pointer}#navigation [data-nav-group=PREFERENCES]{margin-top:auto;border-top:1px solid #3c4859;padding-top:8px}#navigation [data-key=settings]{margin-top:3px}.ws-code{white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto}#tk-add-port{margin-left:4px}#tk-cfg-list{max-height:460px;overflow:auto}#tk-cfg-list+button{margin-top:8px}
 @media(max-width:850px){.tk-guide-grid,.tk-config-grid,.tk-settings{grid-template-columns:1fr}.tk-test-row{grid-template-columns:minmax(0,1fr) 110px}.tk-test-row textarea{grid-column:1/-1}.tk-welcome-actions{grid-template-columns:1fr}.tk-welcome-actions button{min-height:60px}.tk-dialog{padding:15px}.tk-modal-head h2{font-size:19px}}
 #sidebar.collapsed #tk-sidebar-collapse{display:block;margin:auto;font-size:12px;padding:2px 4px}#sidebar.collapsed header{flex-wrap:wrap;justify-content:center}#sidebar.collapsed #tk-sidebar-collapse{transform:rotate(180deg)}
 #tk-module-dialog label{display:block}#tk-module-dialog select,#tk-module-dialog textarea{display:block;width:100%;margin:8px 0;background:#111b28;color:#e5edf6;border:1px solid #45566b;border-radius:6px;padding:10px;font:inherit;box-sizing:border-box}#tk-module-dialog textarea{font-family:Consolas,monospace;resize:vertical}
 .tk-recent{margin-top:16px;display:grid;gap:4px}.tk-recent button{display:flex;justify-content:space-between;text-align:left;background:#202b39;border-color:#39495c;font-size:12px;padding:8px 10px}.tk-recent button:hover{border-color:#86add2}#tk-history-dialog select{display:block;width:100%;margin:8px 0;background:#111b28;color:#e5edf6;border:1px solid #45566b;border-radius:6px;padding:10px;font:inherit}
 
-/* 3.1 unified navigation and central export workspace */
 [hidden]{display:none!important}.nav-section .nav-title[role=button]{cursor:pointer;display:flex;align-items:center;justify-content:space-between}.nav-section .nav-title[role=button]::after{content:'⌄';font-size:14px}.nav-section.ux-nav-closed .nav-title::after{content:'›'}.nav-section.ux-nav-closed>button,.nav-section.ux-nav-closed>.group-dock{display:none!important}#sidebar.collapsed .nav-section.ux-nav-closed>button,#sidebar.collapsed .nav-section.ux-nav-closed>.group-dock{display:flex!important}#sidebar #navigation .group-dock{padding:2px 0 0}#sidebar #navigation #group-toggle{width:100%;margin:0}.ux-hidden-footer{display:none!important}.nav-section[data-nav-group="NETWORK PLANNING"]{--section-color:#d0ad7e}.nav-section[data-nav-group="IMPLEMENTATION"]{--section-color:#8ac8b7}.nav-section[data-nav-group="DOCUMENTATION"]{--section-color:#b4a1dd}#sidebar .group-overlay{bottom:22px}.ux-export{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);align-items:start;gap:16px}.ux-export-options{display:grid;gap:14px;position:sticky;top:10px}.ux-export-options label{display:grid;gap:6px}.ux-export-options label.tk-check{display:flex;align-items:center}.ux-export-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ux-export-row{display:flex;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid #ffffff12;cursor:grab}.ux-export-row label{display:flex;align-items:center;flex:1;gap:6px;font-size:12px}.ux-export-row input{width:auto}.ux-export-row button{padding:3px 7px;min-width:24px}.ux-preview-panel{min-width:0}.ux-preview-panel iframe{display:block;width:100%;height:min(78vh,1000px);background:#e5e8ed;border:1px solid #45566b;border-radius:6px}.ux-export-options details summary{cursor:pointer;color:#aabed2}.ux-export-options details label{margin-top:8px}.ux-export-options #ux-export{width:100%}.workspace-menu:has(#csv[hidden]):has(#excel[hidden])>summary{font-size:0}.workspace-menu:has(#csv[hidden]):has(#excel[hidden])>summary::after{content:'Copy ▾';font-size:12px}@media(max-width:850px){.ux-export{grid-template-columns:1fr}.ux-export-options{position:static}.ux-preview-panel iframe{height:70vh}}
 .ux-zone-summary{position:absolute;bottom:9px;left:11px;max-width:calc(100% - 190px);color:var(--zone-color);font-size:11px;line-height:1.25;pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topo-node.ux-linked-device{border-color:var(--ux-device-color);background:color-mix(in srgb,var(--ux-device-color) 13%,#263544)}.topo-node.ux-linked-device.selected{outline:2px solid #d5e7f8}.ux-auto-hint{margin-left:auto;color:#9eb2c7;font-size:12px}.ux-export-options[hidden],.ux-preview-panel [hidden]{display:none!important}
-/* 3.2: optional chrome, compact navigation, overlays never resize canvas. */
 #sidebar:not(.collapsed){width:var(--smart-sidebar-width,230px);flex:0 0 var(--smart-sidebar-width,230px)}
 #sidebar .nav-section{border:0;background:transparent;padding:3px 4px;margin:2px 0;border-radius:4px}#sidebar .nav-title{font-size:10px;letter-spacing:.07em;padding:7px 8px}#sidebar .nav-section button[data-key]{padding-block:7px;min-height:30px}
 #smart-project-bar{display:flex;align-items:center;gap:12px;padding:7px 15px;border-bottom:1px solid #39434e;background:#202730;min-width:0}#smart-project-name{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#smart-group-status{font-size:11px;color:#a6b6c8;margin-right:auto}#smart-search-button{white-space:nowrap}#smart-status-line{display:flex;gap:5px;align-items:center;padding:5px;border-top:1px solid #35414d;font-size:10px;flex-wrap:wrap}#smart-save-status{flex:1;min-width:0;color:#a9bdcd}#smart-status-line button{font-size:11px;padding:4px 6px;min-height:24px}.smart-no-status #smart-save-status{display:none}.smart-focus #sidebar{display:none!important}.smart-focus #main{width:100%;max-width:none;flex:1}.smart-focus #content{max-width:none;width:100%}#smart-focus-exit{display:none;position:fixed;bottom:9px;right:9px;z-index:90;opacity:.85}.smart-focus #smart-focus-exit{display:block}.smart-wide #smart-project-bar{display:none!important}.smart-overlay{position:fixed;inset:12px 12px auto auto;margin:0;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}.smart-overlay::backdrop{background:#0003}.smart-device-rows{display:grid;gap:8px;margin:12px 0}.smart-device-row{display:grid;gap:5px;padding:10px;border-left:3px solid var(--lan-color);background:#252e39}.smart-device-row code{overflow-wrap:anywhere}.smart-muted{font-size:11px;color:#a5b7c8;display:block}.smart-search-result{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:10px;gap:4px;text-align:left;white-space:normal}.smart-search-result small{color:#a6b6c8;overflow-wrap:anywhere}.smart-snapshot-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #42505d}.smart-snapshot-row span{flex:1}.smart-follow-options{display:grid;gap:6px;padding:8px;background:#25323e}.smart-follow-options label{display:flex;align-items:center;gap:6px}.smart-export-profiles{display:grid;gap:6px;margin:10px 0}.smart-inspect{margin-left:4px}#smart-ip-suggest{margin-top:5px;width:max-content}.smart-action{white-space:nowrap}.smart-focus .notes-content .notes-workspace{width:100%;max-width:none}.smart-focus .topo-workspace{max-width:none}.word-tabs #smart-notes-zoom{max-width:75px;font-size:11px;align-self:center}.word-tabs .smart-action{font-size:11px;padding:4px 8px}.ux-preview-panel{min-width:0}
 @media(max-width:700px){#sidebar:not(.collapsed){width:180px;flex-basis:180px}#smart-project-bar{padding:5px;gap:5px}#smart-group-status{display:none}#smart-search-button{font-size:10px}#smart-project-name{max-width:65%;margin-right:auto}.smart-overlay{inset:8px 8px auto auto}.word-tabs .smart-action{font-size:10px;padding:3px}}
 @media print{#smart-project-bar,#smart-status-line,#smart-focus-exit{display:none!important}}
 
-/* 3.2 Vantage-inspired workspace rail. The toggle lives inside the sidebar. */
 #sidebar{--rail:60px;background:#1a1e24;border-right:1px solid #343b44;overflow:visible;transition:none;min-width:0}
 #sidebar:not(.collapsed){width:var(--smart-sidebar-width,220px);flex:0 0 var(--smart-sidebar-width,220px)}
 #sidebar.collapsed{width:var(--rail);flex:0 0 var(--rail)}
@@ -1013,7 +958,6 @@ body{background:var(--bg)}
 .smart-wide #main{min-width:0;max-width:none}
 .smart-focus #smart-focus-exit{z-index:1600}
 .smart-overlay{max-width:calc(100vw - 24px);z-index:1600}
-/* Keep IP columns readable in the actual preview; long notes may wrap. */
 .ux-preview-panel iframe{width:100%;min-width:0}
 @media(max-width:700px){#sidebar:not(.collapsed){width:180px;flex-basis:180px}#sidebar header{padding:6px}#sidebar .brand-name{font-size:14px}#sidebar #navigation button[data-key],#sidebar #group-toggle{font-size:11px}}
 @media(max-width:520px){#sidebar:not(.collapsed){width:150px;flex-basis:150px}#sidebar .brand-name small{display:none}#sidebar #navigation button[data-key]{gap:5px}}
@@ -1026,17 +970,14 @@ body{background:var(--bg)}
 @media(max-width:850px){#smart-lan-jump{max-width:110px;min-width:65px}#smart-group-status{display:none}}
 .desktop36-topo-context{position:fixed;z-index:5000;display:grid;min-width:170px;padding:5px;border:1px solid #536274;background:#222b35;border-radius:6px;box-shadow:0 6px 20px #0009}.desktop36-topo-context button{background:transparent;color:#e5e9ef;border:0;text-align:left;padding:7px 12px;border-radius:3px;cursor:pointer}.desktop36-topo-context button:hover{background:#374a60}.topo-edit-menu .topo-menu-panel{max-height:min(65vh,480px);overflow-y:auto}
 
-/* 5.0 Configuration workspace */
 .cfg50-tabs{display:flex;gap:6px;margin:12px 0}.cfg50-tabs button[aria-pressed=true]{background:#304968;border-color:#76a9d8;color:#fff}.cfg50-grid{grid-template-columns:minmax(175px,230px) minmax(0,1fr);align-items:start}.cfg50-editor-grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(250px,1.15fr);gap:18px;align-items:start}.cfg50-fields,.cfg50-output{min-width:0}.cfg50-fields .ws-form{margin:0 0 12px}.cfg50-fields .ws-form>label:has(textarea),.cfg50-fields #tk-port-list,.cfg50-fields .cfg50-port-head,.cfg50-fields .cfg50-advanced,.cfg50-fields #tk-r-vars,.cfg50-fields #smart-follow-options{grid-column:1/-1}.cfg50-port-head{display:flex;justify-content:space-between;align-items:center}.cfg50-advanced{padding:10px;border:1px solid #465367;border-radius:6px}.cfg50-advanced summary{cursor:pointer;color:#a8bed6}.cfg50-advanced label{margin:8px 0}.cfg50-advanced button{margin:4px 4px 0 0}.cfg50-output h3{margin:0 0 8px}.cfg50-output pre{max-height:65vh;overflow:auto;min-height:320px;margin:10px 0}.cfg50-output>label{display:flex;align-items:center;gap:8px}.cfg50-output>label select{flex:1}.cfg50-output .ws-muted{font-size:12px}#cfg50-interface[hidden],#cfg50-library[hidden],#tk-add-port[hidden]{display:none!important}@media(max-width:1250px){.cfg50-editor-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:850px){.cfg50-grid{grid-template-columns:1fr}}
 
 .cfg50-fields .ws-form label.tk-check,.cfg50-fields #smart-follow-options label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;font-size:12px}.cfg50-fields #smart-follow-options{display:flex;flex-direction:column;gap:8px;padding:8px;background:transparent;border:1px solid #3c4857;border-radius:6px}.cfg50-fields #smart-follow-options small:empty{display:none}.cfg50-fields>.ws-inline{margin-bottom:4px;justify-content:flex-start}.cfg50-fields>#tk-r-status{margin:0 0 8px;min-height:0}.cfg50-fields>#tk-r-status:empty{display:none}.cfg50-fields .cfg50-port-head{margin-top:5px}.cfg50-fields #tk-r-module{justify-self:start}.cfg50-fields .ws-form{gap:9px}.cfg50-fields textarea#tk-r-cli{min-height:100px}.cfg50-grid>div:first-child>label.tk-check{margin:8px 0}
 
 .cfg50-fields #cfg50-derived{grid-column:1/-1}.cfg50-fields #cfg50-derived:empty{display:none}.cfg50-auto-port{border-style:dashed!important}.cfg50-auto-port small{color:#92b9d9}
-/* Text-first CLI workspace */
 #planner51-tabs,#cli51-tabs{display:flex;width:max-content;max-width:100%;margin:0 0 12px;gap:4px} .cli51-toolbar{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cli51-toolbar label{display:grid;gap:4px;font-size:12px}.cli51-toolbar select,.cli51-toolbar input{min-width:100px;max-width:240px}.cli51-toolbar button{white-space:nowrap}.cli51-editor{display:grid;grid-template-columns:52px minmax(0,1fr);height:clamp(360px,calc(100dvh - 230px),1500px);border:1px solid #49515d;border-radius:8px;overflow:hidden;background:#15191f}.cli51-code{position:relative;min-width:0;height:100%}.cli51-editor pre,.cli51-editor textarea{margin:0!important;padding:12px!important;font:14px/20px Consolas,'Courier New',monospace!important;letter-spacing:0!important;white-space:pre!important;tab-size:2!important;border:0!important;border-radius:0!important;box-sizing:border-box!important;min-height:0!important;max-height:none!important;resize:none!important}.cli51-code pre,.cli51-code textarea{position:absolute;inset:0;width:100%;height:100%;overflow:auto;scrollbar-gutter:stable}.cli51-code pre{background:#15191f!important;color:#dce7dc;pointer-events:none;scrollbar-color:transparent transparent}.cli51-code textarea{background:transparent!important;color:transparent!important;caret-color:#fff;outline:none!important;box-shadow:none!important;-webkit-text-fill-color:transparent}.cli51-code textarea::selection{background:#456d99aa;color:transparent}.cli51-editor #cli51-numbers{background:#20252c!important;color:#8c99a9;text-align:right;overflow:hidden;height:100%;user-select:none}.cli51-keyword{color:#8ab9f1}.cli51-variable{color:#f5ca7a}.cli51-comment{color:#8ca38b}.cli51-status{display:flex;justify-content:space-between;font-size:12px;color:#aab6c2;padding:6px 2px}.cli51-find{display:flex;gap:6px;margin-bottom:6px}.cli51-find[hidden]{display:none}
 
 
-/* 5.1.1: compact welcome screen, using the existing workspace rail palette. */
 #tk-welcome{width:min(720px,calc(100vw - 28px));padding:clamp(14px,3vw,24px);background:#1a1e24;color:var(--text);border-color:#343b44;border-radius:12px;--welcome-accent:#75b9ff;--welcome-active:#293d50;--welcome-line:#38536c}
 #tk-welcome .tk-modal-head{gap:12px;margin-bottom:16px;align-items:center}
 #tk-welcome .tk-modal-head img{width:44px;height:48px;flex:none}
@@ -1059,3 +1000,6 @@ body{background:var(--bg)}
 #tk-welcome footer{margin-top:16px;flex-wrap:wrap;font-size:12px;color:#c5d0dc}
 #tk-welcome footer input{accent-color:var(--welcome-accent);width:15px;height:15px;margin:0}
 @media(max-width:560px){#tk-welcome .tk-welcome-actions{grid-template-columns:minmax(0,1fr);gap:7px}#tk-welcome .tk-welcome-actions>button{min-height:58px;padding:9px 12px}#tk-welcome .tk-modal-head img{width:36px;height:40px}}
+.vlan52{display:flex;flex-direction:column;gap:10px}.vlan52 table input,.vlan52 table select{width:100%;min-width:90px;box-sizing:border-box}.vlan52>button{align-self:flex-start}.vlan52-status{white-space:pre-wrap;color:var(--muted,#aab4c1)}.vlan52-status.error{color:#e58181}.vlan52 .ws-code{white-space:pre-wrap}.ux-export-title{flex-wrap:wrap}
+.feedback52-item{padding:10px;border:1px solid var(--border,#465063);border-radius:6px;margin:6px 0}.feedback52-item summary{cursor:pointer}.feedback52-body{white-space:pre-wrap;overflow-wrap:anywhere}.feedback52-item label{display:block;margin:8px 0}.feedback52-item textarea,#feedback52-form textarea{width:100%;box-sizing:border-box}.feedback52-item small{opacity:.7}#sidebar footer #feedback52-open{margin:4px}#sidebar footer button{white-space:normal}
+.feedback52-dock{display:flex;flex-direction:column;gap:4px;padding:5px 8px;flex-shrink:0;border-top:1px solid var(--border)}.feedback52-dock button{font-size:11px;padding:5px;min-height:26px;white-space:normal}.collapsed .feedback52-dock button{font-size:10px;padding:4px 1px;overflow-wrap:anywhere}

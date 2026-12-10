@@ -24,8 +24,6 @@ async function groupAuth(){
 }
 
 const memberKey='devden-group-memberships-v2',soloKey='devden-group-solo-backup-v1',activeKey='devden-group-was-active-v2',draftKey='devden-group-recovery-v1';
-// Snapshot polling is a recovery path. It can be awakened by a future Realtime event.
-// Keep responsive polling while collaborators are active; back off when idle or alone.
 const GROUP_POLL_ACTIVE_MS=950;
 const GROUP_POLL_IDLE_MS=5000;
 const GROUP_POLL_SOLO_MS=8000;
@@ -33,9 +31,6 @@ const GROUP_POLL_HIDDEN_MS=20000;
 const GROUP_POLL_FAILURE_MS=2500;
 let groups=[],activeGroup=null,poll=null,busy=false,dirty=false,lastSaved='',connecting=false,failures=0,transferPending=false;
 let syncWakePending=false;
-// Supabase Realtime Broadcast transports *hints*, never group documents. The
-// member-checked RPC remains the only source of project data. Direct Postgres
-// Changes would not work here: devden_groups deliberately denies anon SELECT.
 let realtimeSocket=null,realtimeGroup=null,realtimeJoined=false,realtimeJoinRef=null;
 let realtimeHeartbeat=null,realtimeRetry=null,realtimeAttempt=0,realtimeSerial=0,realtimeLastMessage=0,realtimeLastSignal=0;
 const REALTIME_HEARTBEAT_MS=20000;
@@ -55,12 +50,9 @@ function realtimeSend(event,payload={},topic=null,joinRef=realtimeJoinRef){
  return ref;
 }
 function realtimePublish(revision){
- // Only a revision hint: no names, document contents or lock data on the wire.
  if(!realtimeJoined||!realtimeGroup||activeGroup!==realtimeGroup)return;
  realtimeSend('broadcast',{type:'broadcast',event:'revision',payload:{revision,origin:memberId}});
 }
-// Movement is ephemeral over the socket; only pointer release persists coordinates.
-// Other object properties never travel in these Broadcast packets.
 let movementSequence=0,movementPending=0;
 const movementSession=crypto.randomUUID();
 function realtimeMotion(positions,ended=false){
@@ -74,7 +66,6 @@ async function persistMovement(positions){
  if(!activeGroup||!Array.isArray(positions)||!positions.length)return;
  const group=activeGroup;movementPending++;
  try{
-  // Atomic, member-checked coordinate-only update. No object lease required.
   const result=await rpc('devden_move_objects',{p_code:group.code,p_member_id:memberId,p_positions:positions});
   if(activeGroup!==group)return;
   if(result?.removed){removed(group);return}
@@ -90,8 +81,7 @@ async function persistMovement(positions){
 window.DevDenLiveMovement={send:realtimeMotion,persist:persistMovement,connected:()=>!!activeGroup};
 function realtimeStart(group){
  realtimeStop();
- // Public broadcast is disabled until private Realtime authorization is deployed.
- return; // authenticated polling and persisted movement remain authoritative
+ return;  
  realtimeGroup=group;
  const connectSocket=()=>{
   if(activeGroup!==group||realtimeGroup!==group)return;
@@ -121,7 +111,6 @@ function realtimeStart(group){
    if(msg.event==='phx_reply'&&msg.ref===realtimeJoinRef){
     if(msg.payload?.status==='ok'){
      realtimeJoined=true;realtimeAttempt=0;emitGroupStatus();render();
-     // Catch commits made while the socket was connecting or reconnecting.
      wakeSync(0);
     }else{
      console.warn('Realtime channel unavailable; polling continues',msg.payload?.response);
@@ -137,14 +126,13 @@ function realtimeStart(group){
    }else if(msg.event==='broadcast'&&msg.payload?.event==='revision'){
     const hint=msg.payload.payload;
     if(hint?.origin===memberId)return;
-    // No trust in broadcasts: the permission-checked read/merge determines truth.
     if(!hint||!Number.isFinite(Number(hint.revision))||Number(hint.revision)<=Number(group.revision))return;
     lastRemoteActivity=Date.now();realtimeLastSignal=lastRemoteActivity;wakeSync(30);
    }else if(msg.event==='phx_close'||msg.event==='phx_error'){
     socket.close();
    }
   };
-  socket.onerror=()=>{}; // onclose handles retries and preserves polling.
+  socket.onerror=()=>{};  
   socket.onclose=()=>{
    if(realtimeSocket!==socket)return;
    realtimeSocket=null;realtimeJoined=false;emitGroupStatus();render();
@@ -190,13 +178,11 @@ function wakeSync(delay=120){
  if(busy){syncWakePending=true;return;}
  schedulePoll(delay);
 }
-// Realtime adapters can dispatch this event on receipt of a committed revision.
 window.addEventListener('devden-group-remote-change',()=>wakeSync(0));
 let applyingRemote=false;let lastLocalActivity=0,conflictDraft=null,remoteConflict=false,baseDocument=null,heldLocks=new Map(),remoteLocks=[],collaboratorPalette=[],selectedCode=null,notice=null,visibleCodes=new Set(),rosterCache={},rosterErrors={},rosterPending=new Set(),lastRosterFetch={};
 try{groups=JSON.parse(localStorage.getItem(memberKey)||'[]');if(!Array.isArray(groups))groups=[];}catch{groups=[]}
 const saveGroups=()=>localStorage.setItem(memberKey,JSON.stringify(groups));
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Checklist navigation belongs to each browser, not the shared document.
 function groupDocument(document){const copy=structuredClone(document);if(copy?.state){if(Array.isArray(copy.state.recycleBin))copy.state.recycleBin=copy.state.recycleBin.filter(r=>r.group===(activeGroup?'shared':null)).slice(0,100);delete copy.state.checklistSelected;if(copy.state.notes)copy.state.notes.selected=null;for(const d of copy.state.checklistDevices||[])delete d.category;}if(copy?.topology){delete copy.topology.view;delete copy.topology.cable;}if(copy?.state&&copy?.topology){lanMigration(copy.state,copy.topology);for(const subnet of copy.state.networkChart?.subnets||[]){delete subnet.ssh;subnet.sshEntries=[];}}return JSON.parse(JSON.stringify(copy))}
 const current=()=>groupDocument(projectSnapshot());
 const palette=()=>typeof TOPO_PALETTE!=='undefined'?TOPO_PALETTE:['#8bafff','#68c4a2','#b48bec','#eead6f'];
@@ -266,7 +252,7 @@ async function finishEdits(refs){
 async function finishEdit(ref){return finishEdits([ref])}
 
 window.DevDenCollab={paint:updateVisualLocks,connected:online,acquire,acquireMany,finishEdit,finishEdits,
- requestTakeover(){/* First owner keeps the object; ordinary clicks cannot steal it. */},
+ requestTakeover(){ },
  canEdit(el){if(!activeGroup||!el)return true;const kind=el.dataset.device?'device':el.dataset.zone?'zone':el.dataset.note?'note':'link';const id=el.dataset.device||el.dataset.zone||el.dataset.note||el.dataset.link;return !lockOwner(lockKey(kind,id))},
  canEditRef(ref){return !activeGroup||!lockOwner(lockKey(ref.kind,ref.id))},isGroupActive(){return !!activeGroup},recycleScope(){return activeGroup?'shared':null},reviewAuthor(){return activeGroup?.nickname||null},sshStorageKey(){return activeGroup?`devden-local-ssh-${activeGroup.code}`:null},notesEditable(id){return !activeGroup||ownLock(lockKey('notes',id))},
  warn(){updateVisualLocks();}};
@@ -309,14 +295,12 @@ async function refreshLocks(){
   remoteLocks=list;
   const owned=new Set(list.filter(l=>l.member===memberId).map(l=>l.key));
   let ownershipChanged=false;
-  // Never invalidate a lock granted AFTER this snapshot request began.
   for(const [key,grantedAt] of heldLocks){
    if(!owned.has(key)&&grantedAt<started){heldLocks.delete(key);ownershipChanged=true}
   }
   if(changed||ownershipChanged)updateVisualLocks();
  }catch(e){console.warn('Presence temporarily unavailable',e)}
 }
-// Renew leases even during a long drag, when document synchronization is paused.
 const renewingLocks=new Set();
 setInterval(()=>{
  if(!activeGroup)return;
@@ -325,12 +309,10 @@ setInterval(()=>{
   const interval=key.startsWith('cursor:')&&!groupHasPeers()?6500:3500;
   if(now-renewed<interval||renewingLocks.has(key))continue;
   renewingLocks.add(key);
-  // Update the timestamp only after successful renewal, not before the RPC.
   void lease(key,false).finally(()=>renewingLocks.delete(key));
  }
 },1000);
 let lastLockRefresh=0;
-// Separate presence refresh from document reads, so idle polling does not delay selections.
 const LOCK_REFRESH_INTERVAL_MS=1500;
 let lockRefreshInFlight=false;
 setInterval(async()=>{
@@ -436,8 +418,6 @@ async function shareSoloProject(templateId){
  if(!selected)throw Error('Choose a complete Solo project.');
  if(transferPending||connecting)throw Error('Another group transfer is already running.');
  if(active==='topology'&&typeof topoDrag!=='undefined'&&topoDrag)throw Error('Finish moving the selected item first.');
- // Reserve the transfer BEFORE waiting on an in-flight poll. Otherwise the
- // 950ms poll races the upload button and rejects clicks seemingly at random.
  transferPending=true;
  clearTimeout(poll);poll=null;
  const group=activeGroup;
@@ -448,12 +428,8 @@ async function shareSoloProject(templateId){
   if(activeGroup!==group)throw Error('The active group changed.');
   busy=true;
   if(active==='notes')notesCommit();
-  // An explicit, confirmed replacement is allowed even with unsynced group
-  // edits. Preserve a recovery snapshot before replacing them.
   if(dirty||JSON.stringify(current())!==lastSaved)saveRecovery(group);
   const snapshot={version:2,state:structuredClone(selected.state),topology:structuredClone(selected.topology)};delete snapshot.state.recycleBin;
-  // Fetch the latest revision instead of rejecting a valid upload because a
-  // collaborator happened to save between two ordinary background polls.
   let uploaded=false;
   for(let attempt=0;attempt<3;attempt++){
    const remote=await rpc('devden_member_read',{p_code:group.code,p_member_id:memberId});
@@ -480,8 +456,6 @@ async function shareSoloProject(templateId){
  }
 }
 window.DevDenGroupTransfers={connected:()=>Boolean(activeGroup&&!failures),name:()=>activeGroup?.name||'',saveFromGroup:saveGroupToSolo,uploadToGroup:shareSoloProject};
-// Save locally recoverable project snapshots in the same backup format as the
-// Templates importer. Never auto-merge an old draft into a newly joined group.
 function recoveryDrafts(){try{const drafts=JSON.parse(localStorage.getItem(draftKey)||'[]');return Array.isArray(drafts)?drafts:[]}catch{return []}}
 function saveRecovery(group=activeGroup){if(!group)return;try{
  const project=current();const drafts=recoveryDrafts().filter(d=>d.code!==group.code);
@@ -499,7 +473,6 @@ async function connect(group,existing){if(connecting)return;if(activeGroup?.code
  if(activeGroup)disconnect();const remote=existing||await rpc('devden_register_member',{p_code:group.code,p_member_id:memberId,p_nickname:group.nickname});if(!remote||!remote.document)throw Error('Group not found.');backupSolo();activeGroup={...group,revision:remote.revision};dirty=false;failures=0;remoteConflict=false;notice=null;conflictDraft=null;baseDocument=groupDocument(remote.document);restoreProject(groupDocument(remote.document));navigate(active);lastSaved=JSON.stringify(current());localStorage.setItem(activeKey,group.code);selectedCode=group.code;render();open(false);lastGroupActivity=Date.now();lastRemoteActivity=Date.now();lastRosterCheck=0;schedulePoll(GROUP_POLL_ACTIVE_MS);realtimeStart(activeGroup);emitGroupStatus();refreshRoster(group.code)
  }catch(e){alert('Unable to connect: '+e.message)}finally{connecting=false}}
 let recoveryTimer=null;
-// Preserve uncommitted input, active dialogs and grid keyboard selection.
 let lastWorkspaceInput=0;
 for(const eventName of ['pointerdown','keydown','input','focusin']){
  content.addEventListener(eventName,()=>{lastWorkspaceInput=Date.now()},true);
@@ -529,18 +502,15 @@ if(!activeGroup||busy||transferPending||movementPending)return;busy=true;const g
  if(active==='chart'&&lastLocalActivity!==syncStart){local=current();serialized=JSON.stringify(local);dirty=serialized!==lastSaved;}
  if((active!=='chart'&&lastLocalActivity!==syncStart)||window.DevDenSketch?.drawing?.()||(active==='topology'&&typeof topoDrag!=='undefined'&&topoDrag))return;
  if(remote.revision!==group.revision){
-  if(workspaceEditInProgress()){const b=baseDocument?.state||{},r=remote.document?.state||{};const keys={config:['configLibrary','networkChart'],vlsm:['vlsm','fields'],flsm:['flsm','fields'],v6flsm:['v6flsm','fields'],ipv4:['ipv4','fields'],ipv6:['ipv6','fields'],checklist:['checklistDevices']}[active]||[];if(keys.some(k=>!DevDenMerge.same(b[k],r[k])))return;}
+  if(workspaceEditInProgress()){const b=baseDocument?.state||{},r=remote.document?.state||{};const keys={vlan:['fields'],config:['configLibrary','networkChart'],vlsm:['vlsm','fields'],flsm:['flsm','fields'],v6flsm:['v6flsm','fields'],ipv4:['ipv4','fields'],ipv6:['ipv6','fields'],checklist:['checklistDevices']}[active]||[];if(keys.some(k=>!DevDenMerge.same(b[k],r[k])))return;}
   lastRemoteActivity=Date.now();
   if(active==='topology'&&(typeof topoDrag!=='undefined'&&topoDrag||Date.now()-lastLocalActivity<700||lastLocalActivity!==syncStart))return;
   const conflicts=[];const merged=DevDenMerge.reconcile(baseDocument||remote.document,local,remote.document,'',conflicts);
   if(conflicts.length){
-   // Preserve unresolved edits for explicit recovery without disconnecting anyone.
    conflictDraft=structuredClone(local);notice='Overlapping edit saved for recovery';saveRecovery(group);
   }
   if(active==='topology'&&Date.now()-lastLocalActivity<650)return;
-  // Remote updates must not interrupt text editing inside a topology object.
   if(active==='topology'&&document.activeElement?.matches('#topo-board input:focus,#topo-board textarea:focus'))return;
-  // Never replace a live rich-text editor or capture stale sticky DOM over remote data.
   if(active==='notes'&&(document.activeElement?.closest('.notes-workspace')||Date.now()-lastWorkspaceInput<1200)&&!DevDenMerge.same(merged.state?.notes?.pages?.find(p=>p.id===notesPage()?.id),local.state?.notes?.pages?.find(p=>p.id===notesPage()?.id)))return;
   group.revision=remote.revision;baseDocument=structuredClone(remote.document);
   if(!DevDenMerge.same(merged,local)){
@@ -558,7 +528,7 @@ if(!activeGroup||busy||transferPending||movementPending)return;busy=true;const g
   if(result?.removed){removed(group);return}
   if(result?.ok){group.revision=result.revision;realtimePublish(result.revision);baseDocument=structuredClone(local);lastSaved=JSON.stringify(local);dirty=JSON.stringify(current())!==lastSaved;remoteConflict=false;if(!conflictDraft){notice=null;if(!dirty){clearTimeout(recoveryTimer);localStorage.setItem(draftKey,JSON.stringify(recoveryDrafts().filter(d=>d.code!==group.code)))}}}
   else if(result?.locked){notice='Item locked by another member · your changes remain local';remoteConflict=false;await refreshLocks();dirty=true;render();return}
-  else {dirty=true;return} // Revision raced again; reconcile on the next poll.
+  else {dirty=true;return}  
  }else{lastSaved=JSON.stringify(local);remoteConflict=false;if(!conflictDraft)notice=null}
  failures=0;if(previousStatus!==failures+'|'+remoteConflict+'|'+String(notice))render();
  if(Date.now()-lastRosterCheck>=15000){lastRosterCheck=Date.now();void refreshRoster(group.code)}
