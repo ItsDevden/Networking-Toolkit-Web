@@ -7,6 +7,7 @@ source = root / "docs"
 out = source / "offline-source.js"
 old = json.loads(out.read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
 new = {
+    "storageScript": (source / "storage.js").read_text(encoding="utf-8"),
     "script": (source / "app.js").read_text(encoding="utf-8"),
     "style": (source / "style.css").read_text(encoding="utf-8"),
     "notesScript": (source / "notes.js").read_text(encoding="utf-8"),

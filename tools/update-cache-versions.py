@@ -9,7 +9,7 @@ index = source / "index.html"
 html = index.read_text(encoding="utf-8")
 assets = {"logo.png": source / "logo.png"}
 assets.update({name: source / name for name in (
-    "style.css", "offline-source.js", "app.js", "notes.js",
+    "storage.js", "style.css", "offline-source.js", "app.js", "notes.js",
     "notes.css", "group.js", "group-config.js", "group-merge.js", "admin.js"
 )})
 for filename, path in assets.items():

@@ -1,5 +1,6 @@
 'use strict';
 (()=>{
+const toolkitStore=window.DevDenStorage||window.localStorage;
 const $=id=>document.getElementById(id);
 const dock=$('group-toggle'), panel=$('group-overlay');
 if(!dock||!panel)return;
@@ -7,7 +8,7 @@ const config=window.DEVDEN_GROUP_CONFIG||{};
 const ready=Boolean(/^https:\/\//.test(config.url||'')&&typeof config.anonKey==='string'&&config.anonKey.length>20);
 const authKey='devden-group-auth-v2';
 let session=null,authPending=null,memberId=null;
-try{session=JSON.parse(localStorage.getItem(authKey)||'null');memberId=session?.user?.id||null}catch{}
+try{session=JSON.parse(toolkitStore.getItem(authKey)||'null');memberId=session?.user?.id||null}catch{}
 async function groupAuth(){
  if(session?.access_token&&memberId&&session.expires_at>Date.now()/1000+60)return session.access_token;
  if(authPending)return authPending;
@@ -19,7 +20,7 @@ async function groupAuth(){
   if(!res.ok||!data.access_token||!data.refresh_token||!data.user?.id)throw Error(data.msg||data.message||'Group authentication failed. Enable anonymous sign-ins in Supabase.');
   if(memberId&&memberId!==data.user.id)throw Error('Group identity changed; sign in again before continuing.');
   session={...data,expires_at:data.expires_at||Date.now()/1000+Number(data.expires_in||3600)};memberId=data.user.id;
-  localStorage.setItem(authKey,JSON.stringify(session));return session.access_token;
+  toolkitStore.setItem(authKey,JSON.stringify(session));return session.access_token;
  })();try{return await authPending}finally{authPending=null}
 }
 
@@ -180,8 +181,8 @@ function wakeSync(delay=120){
 }
 window.addEventListener('devden-group-remote-change',()=>wakeSync(0));
 let applyingRemote=false;let lastLocalActivity=0,conflictDraft=null,remoteConflict=false,baseDocument=null,heldLocks=new Map(),remoteLocks=[],collaboratorPalette=[],selectedCode=null,notice=null,visibleCodes=new Set(),rosterCache={},rosterErrors={},rosterPending=new Set(),lastRosterFetch={};
-try{groups=JSON.parse(localStorage.getItem(memberKey)||'[]');if(!Array.isArray(groups))groups=[];}catch{groups=[]}
-const saveGroups=()=>localStorage.setItem(memberKey,JSON.stringify(groups));
+try{groups=JSON.parse(toolkitStore.getItem(memberKey)||'[]');if(!Array.isArray(groups))groups=[];}catch{groups=[]}
+const saveGroups=()=>toolkitStore.setItem(memberKey,JSON.stringify(groups));
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function groupDocument(document){const copy=structuredClone(document);if(copy?.state){if(Array.isArray(copy.state.recycleBin))copy.state.recycleBin=copy.state.recycleBin.filter(r=>r.group===(activeGroup?'shared':null)).slice(0,100);delete copy.state.exportDraft;delete copy.state.checklistSelected;if(copy.state.notes)copy.state.notes.selected=null;for(const d of copy.state.checklistDevices||[])delete d.category;}if(copy?.topology){delete copy.topology.view;delete copy.topology.cable;}if(copy?.state&&copy?.topology){lanMigration(copy.state,copy.topology);for(const subnet of copy.state.networkChart?.subnets||[]){delete subnet.ssh;subnet.sshEntries=[];}}return JSON.parse(JSON.stringify(copy))}
 const current=()=>groupDocument(projectSnapshot());
@@ -456,21 +457,21 @@ async function shareSoloProject(templateId){
  }
 }
 window.DevDenGroupTransfers={connected:()=>Boolean(activeGroup&&!failures),name:()=>activeGroup?.name||'',saveFromGroup:saveGroupToSolo,uploadToGroup:shareSoloProject};
-function recoveryDrafts(){try{const drafts=JSON.parse(localStorage.getItem(draftKey)||'[]');return Array.isArray(drafts)?drafts:[]}catch{return []}}
+function recoveryDrafts(){try{const drafts=JSON.parse(toolkitStore.getItem(draftKey)||'[]');return Array.isArray(drafts)?drafts:[]}catch{return []}}
 function saveRecovery(group=activeGroup){if(!group)return;try{
  const project=current();const drafts=recoveryDrafts().filter(d=>d.code!==group.code);
  drafts.push({code:group.code,name:group.name,time:new Date().toISOString(),project,conflictProject:conflictDraft?structuredClone(conflictDraft):null});
- localStorage.setItem(draftKey,JSON.stringify(drafts.slice(-8)));
+ toolkitStore.setItem(draftKey,JSON.stringify(drafts.slice(-8)));
 }catch(e){console.warn('Cannot save group recovery copy',e)}}
 function downloadRecovery(project,name){const file={format:'devden-project',project:{...structuredClone(project),name}};
  const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='DevDen-'+name.replace(/[^a-z0-9_-]+/gi,'-').slice(0,50)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
-function backupSolo(){if(localStorage.getItem(soloKey))return;localStorage.setItem(soloKey,JSON.stringify({...current(),state:structuredClone(state)}))}
-function restoreSolo(){const raw=localStorage.getItem(soloKey);if(!raw)return;try{restoreProject(JSON.parse(raw));localStorage.removeItem(soloKey);navigate(active)}catch(e){alert('Could not restore Solo workspace: '+e.message)}}
-function disconnect(){if(activeGroup&&(dirty||conflictDraft||JSON.stringify(current())!==lastSaved))saveRecovery();realtimeStop();syncWakePending=false;clearTimeout(selectionTimer);clearTimeout(notesCursorTimer);selectedPresenceKey=null;selectionPresenceKeys.clear();releaseLocks();remoteLocks=[];baseDocument=null;conflictDraft=null;clearTimeout(poll);poll=null;activeGroup=null;dirty=false;connecting=false;failures=0;remoteConflict=false;lastGroupActivity=0;lastRemoteActivity=0;lastRosterCheck=0;localStorage.removeItem(activeKey);restoreSolo();render();emitGroupStatus()}
+function backupSolo(){if(toolkitStore.getItem(soloKey))return;toolkitStore.setItem(soloKey,JSON.stringify({...current(),state:structuredClone(state)}))}
+function restoreSolo(){const raw=toolkitStore.getItem(soloKey);if(!raw)return;try{restoreProject(JSON.parse(raw));toolkitStore.removeItem(soloKey);navigate(active)}catch(e){alert('Could not restore Solo workspace: '+e.message)}}
+function disconnect(){if(activeGroup&&(dirty||conflictDraft||JSON.stringify(current())!==lastSaved))saveRecovery();realtimeStop();syncWakePending=false;clearTimeout(selectionTimer);clearTimeout(notesCursorTimer);selectedPresenceKey=null;selectionPresenceKeys.clear();releaseLocks();remoteLocks=[];baseDocument=null;conflictDraft=null;clearTimeout(poll);poll=null;activeGroup=null;dirty=false;connecting=false;failures=0;remoteConflict=false;lastGroupActivity=0;lastRemoteActivity=0;lastRosterCheck=0;toolkitStore.removeItem(activeKey);restoreSolo();render();emitGroupStatus()}
 async function connect(group,existing){if(connecting)return;if(activeGroup?.code===group.code){open(false);void sync();return}connecting=true;try{
- if(activeGroup)disconnect();const remote=existing||await rpc('devden_register_member',{p_code:group.code,p_member_id:memberId,p_nickname:group.nickname});if(!remote||!remote.document)throw Error('Group not found.');backupSolo();activeGroup={...group,revision:remote.revision};dirty=false;failures=0;remoteConflict=false;notice=null;conflictDraft=null;baseDocument=groupDocument(remote.document);restoreProject(groupDocument(remote.document));navigate(active);lastSaved=JSON.stringify(current());localStorage.setItem(activeKey,group.code);selectedCode=group.code;render();open(false);lastGroupActivity=Date.now();lastRemoteActivity=Date.now();lastRosterCheck=0;schedulePoll(GROUP_POLL_ACTIVE_MS);realtimeStart(activeGroup);emitGroupStatus();refreshRoster(group.code)
+ if(activeGroup)disconnect();const remote=existing||await rpc('devden_register_member',{p_code:group.code,p_member_id:memberId,p_nickname:group.nickname});if(!remote||!remote.document)throw Error('Group not found.');backupSolo();if(window.DevDenStorage)await window.DevDenStorage.whenIdle();activeGroup={...group,revision:remote.revision};dirty=false;failures=0;remoteConflict=false;notice=null;conflictDraft=null;baseDocument=groupDocument(remote.document);restoreProject(groupDocument(remote.document));navigate(active);lastSaved=JSON.stringify(current());toolkitStore.setItem(activeKey,group.code);selectedCode=group.code;render();open(false);lastGroupActivity=Date.now();lastRemoteActivity=Date.now();lastRosterCheck=0;schedulePoll(GROUP_POLL_ACTIVE_MS);realtimeStart(activeGroup);emitGroupStatus();refreshRoster(group.code)
  }catch(e){alert('Unable to connect: '+e.message)}finally{connecting=false}}
 let recoveryTimer=null;
 let lastWorkspaceInput=0;
@@ -526,7 +527,7 @@ if(!activeGroup||busy||transferPending||movementPending)return;busy=true;const g
   const result=await rpc('devden_member_update',{p_code:group.code,p_member_id:memberId,p_revision:group.revision,p_document:local});
   if(activeGroup!==group)return;
   if(result?.removed){removed(group);return}
-  if(result?.ok){group.revision=result.revision;realtimePublish(result.revision);baseDocument=structuredClone(local);lastSaved=JSON.stringify(local);dirty=JSON.stringify(current())!==lastSaved;remoteConflict=false;if(!conflictDraft){notice=null;if(!dirty){clearTimeout(recoveryTimer);localStorage.setItem(draftKey,JSON.stringify(recoveryDrafts().filter(d=>d.code!==group.code)))}}}
+  if(result?.ok){group.revision=result.revision;realtimePublish(result.revision);baseDocument=structuredClone(local);lastSaved=JSON.stringify(local);dirty=JSON.stringify(current())!==lastSaved;remoteConflict=false;if(!conflictDraft){notice=null;if(!dirty){clearTimeout(recoveryTimer);toolkitStore.setItem(draftKey,JSON.stringify(recoveryDrafts().filter(d=>d.code!==group.code)))}}}
   else if(result?.locked){notice='Item locked by another member · your changes remain local';remoteConflict=false;await refreshLocks();dirty=true;render();return}
   else {dirty=true;return}  
  }else{lastSaved=JSON.stringify(local);remoteConflict=false;if(!conflictDraft)notice=null}
@@ -534,7 +535,8 @@ if(!activeGroup||busy||transferPending||movementPending)return;busy=true;const g
  if(Date.now()-lastRosterCheck>=15000){lastRosterCheck=Date.now();void refreshRoster(group.code)}
 
  }catch(e){if(activeGroup===group){failures++;console.warn('Group sync',e);render()}}finally{busy=false;emitGroupStatus();if(syncWakePending&&activeGroup===group){syncWakePending=false;schedulePoll(0)}}}
+window.addEventListener('beforeunload',e=>{if(activeGroup&&(dirty||conflictDraft||JSON.stringify(current())!==lastSaved)){const previous=recoveryDrafts().find(d=>d.code===activeGroup.code);if(!previous||JSON.stringify(previous.project)!==JSON.stringify(current())||JSON.stringify(previous.conflictProject)!==JSON.stringify(conflictDraft))saveRecovery()}window.DevDenStorage?.guardUnload(e)});
 window.addEventListener('pagehide',()=>{if(activeGroup&&(dirty||conflictDraft||JSON.stringify(current())!==lastSaved))saveRecovery()});
-if(localStorage.getItem(activeKey)){localStorage.removeItem(activeKey);restoreSolo()}
+if(toolkitStore.getItem(activeKey)){toolkitStore.removeItem(activeKey);restoreSolo()}
 render();validateGroups();document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastGroupActivity=Date.now();wakeSync(0);void refreshLocks();validateGroups()}else if(activeGroup)schedulePoll(GROUP_POLL_HIDDEN_MS)});
 })();
