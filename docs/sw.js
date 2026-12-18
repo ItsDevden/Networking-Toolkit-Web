@@ -1,5 +1,5 @@
 /* DevDen offline application shell. */
-const CACHE='devden-shell-e27c7aab004204d9', ASSETS=["./index.html", "./admin.js?v=c0e4a92323d2", "./app.js?v=1148a75e73bf", "./group-config.js?v=5dbe3a5074b4", "./group-merge.js?v=6982d38018a1", "./group.js?v=39a51a416703", "./logo.png?v=d3216b2ccce2", "./notes.css?v=023ab3c9cd0e", "./notes.js?v=a2e57fbf010a", "./offline-source.js?v=e08cd25c4106", "./storage.js?v=b81d077b71d8", "./style.css?v=0c636e7a92d2"];
+const CACHE='devden-shell-0842f1d1b02b4346', ASSETS=["./index.html", "./admin.js?v=c0e4a92323d2", "./app.js?v=01fe9cdc4f07", "./group-config.js?v=5dbe3a5074b4", "./group-merge.js?v=6982d38018a1", "./group.js?v=8f7d7d5aba44", "./logo.png?v=d3216b2ccce2", "./notes.css?v=03eb996d3db9", "./notes.js?v=493ca6ec588b", "./offline-source.js?v=ab0b2422298c", "./storage.js?v=b81d077b71d8", "./style.css?v=e9cec8580b17"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('devden-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;

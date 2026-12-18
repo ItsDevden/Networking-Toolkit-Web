@@ -491,3 +491,22 @@ body:has(#content.notes-content) #main{padding:0!important}
 
 #notes-editor::selection,#notes-editor *::selection{background:#386b9e;color:#fff}
 ::highlight(devden-format-selection){background:#386b9e;color:#fff}
+
+/* Page guides must not cover the editable bottom margin. */
+@media screen{.notes-page-guide:not(.cover-next-guide),.notes-page-guide.cover-next-guide{height:8px;line-height:8px;padding:0 12px 0 0;transform:translateY(-50%);border:0;border-bottom:1px solid #81899588;display:flex;align-items:center;justify-content:flex-end;font-size:10px;color:#b5bdc8;cursor:pointer;background:transparent}.notes-page-guide:hover,.notes-page-guide:focus-visible{border-bottom-color:#83b3ed;background:#83b3ed20;outline:none}.notes-page-guide .word-guide-footer{position:absolute;right:35px;bottom:9px;pointer-events:none}.notes-paper hr.report-break{cursor:default}}
+/* Keep page content readable without clipping text. */
+#notes-editor :is(table,pre,blockquote,.word-textbox,.notes-lan-reference),.notes-print-body :is(table,pre,blockquote,.word-textbox,.notes-lan-reference){box-sizing:border-box;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere;word-break:normal}
+#notes-editor table,.notes-print-body table{table-layout:fixed}
+#notes-editor :is(td,th),.notes-print-body :is(td,th){min-width:0!important;overflow-wrap:anywhere!important;white-space:normal!important;word-break:normal}
+#notes-editor :is(pre,pre code),.notes-print-body :is(pre,pre code){white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal}
+#notes-editor blockquote,.notes-print-body blockquote{margin-inline:0;padding-inline:12px}
+
+@media screen{.notes-page-guide:not(.cover-next-guide),.notes-page-guide.cover-next-guide{pointer-events:none;cursor:default;padding-right:25px}.notes-page-guide:hover{background:transparent;border-bottom-color:#81899588}.notes-page-guide .notes-page-jump{pointer-events:auto;position:absolute;right:3px;top:-5px;display:grid;place-items:center;min-width:18px;width:18px;height:18px;padding:0;border:1px solid #687483;border-radius:4px;background:#282c33;color:#d9e3ed;font:14px/1 Arial,sans-serif;cursor:pointer}.notes-page-guide .notes-page-jump:hover,.notes-page-guide .notes-page-jump:focus-visible{background:#405b83;border-color:#98bdf1;outline:1px solid #98bdf1}.word-paper-light ~ .notes-page-guides .notes-page-jump{background:#f3f5f8;color:#35475a;border-color:#acb9c9}}
+.notes-print-body :is(td,th,col){width:auto!important}
+
+/* Let long tables flow across print pages, while keeping normal rows intact. */
+@media print{
+ .notes-print-body table,.notes-print-body tbody{break-inside:auto;page-break-inside:auto}
+ .notes-print-body tr{break-inside:avoid;page-break-inside:avoid}
+ .notes-print-body tfoot{display:table-footer-group}
+}

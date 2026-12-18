@@ -1005,3 +1005,40 @@ body{background:var(--bg)}
 .feedback52-dock{display:flex;flex-direction:column;gap:4px;padding:5px 8px;flex-shrink:0;border-top:1px solid var(--border)}.feedback52-dock button{font-size:11px;padding:5px;min-height:26px;white-space:normal}.collapsed .feedback52-dock button{font-size:10px;padding:4px 1px;overflow-wrap:anywhere}
 
 #smart-project-bar{display:none!important}.pref53-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #49515d;margin-top:8px}.pref53-row small{display:block;color:var(--muted,#aab4c1);margin-top:4px}.pref53-row select{max-width:180px}.pref53-toggle{position:relative;width:42px;height:24px;flex:none;cursor:pointer}.pref53-toggle input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pref53-toggle span{display:block;border-radius:20px;background:#525964;width:42px;height:24px;pointer-events:none}.pref53-toggle span:before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .12s}.pref53-toggle input:checked+span{background:#487d79}.pref53-toggle input:checked+span:before{transform:translateX(18px)}.pref53-toggle input:focus-visible+span{outline:2px solid #84b2e3;outline-offset:3px}.ux53-tools{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}.ux53-tools button,.ux53-tools select{min-height:28px;padding:4px 8px}.ux53-tools .ux53-status{flex:1;align-self:center;font-size:12px}.ux-export-row{cursor:grab}.ux-export-row:active{cursor:grabbing}
+
+/* 5.3.1: independent networks and bounded document content. */
+.vlsm-plan-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}.vlsm-plan-tabs{display:flex;flex-wrap:wrap;min-width:0;gap:4px}.vlsm-plan-tabs button{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlsm-plan-bar>button{padding:5px 9px;font-size:12px}
+
+/* Compact IP Plan ordering and navigation actions. */
+.lan-table .lan-row-actions{white-space:nowrap;width:1%;vertical-align:middle}
+.lan-table .lan-order-buttons{display:inline-flex;gap:2px;margin-right:4px;vertical-align:middle}
+.lan-table .lan-order-buttons button,.lan-table .lan-row-topology{padding:2px 6px;min-width:24px;min-height:25px;font-size:13px;line-height:1.1}
+.lan-table .lan-order-buttons button:disabled{opacity:.3;cursor:default}
+.lan-table .lan-row-topology{margin-right:4px}
+.lan-table .lan-row-actions button:focus-visible{outline:2px solid #91b6f0;outline-offset:1px}
+
+/* Saved projects: compact, responsive import and export controls. */
+#toolkit-dialog.toolkit-templates-dialog{width:min(720px,calc(100vw - 24px))}
+.toolkit-templates-dialog .toolkit-export-choices:has(#project-import){grid-template-columns:repeat(3,minmax(0,1fr))}
+.toolkit-templates-dialog .template-item{flex-wrap:wrap}
+.toolkit-templates-dialog .template-item>span{min-width:120px}
+.toolkit-templates-dialog .template-item-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.toolkit-templates-dialog [data-export-template]{border-color:#9d83ad!important}
+@media(max-width:600px){
+ .toolkit-templates-dialog .toolkit-export-choices:has(#project-import){grid-template-columns:1fr 1fr}
+ .toolkit-templates-dialog #project-export{grid-column:1/-1}
+ .toolkit-templates-dialog .template-item>span{flex-basis:100%}
+ .toolkit-templates-dialog .template-item-actions{justify-content:flex-start}
+}
+
+/* Empty LAN metadata stays out of the way until a LAN is selected/configured. */
+body:has(#topo-board) #topo-board .topo-zone:not(.selected) .topo-zone-network:placeholder-shown:not(:focus){opacity:0;pointer-events:none!important}
+#topo-board .topo-zone.lan-drop-target{border-color:var(--zone-color);box-shadow:inset 0 0 0 2px var(--zone-color),0 0 10px color-mix(in srgb,var(--zone-color) 45%,transparent);background:color-mix(in srgb,var(--zone-color) 19%,transparent)}
+
+/* Compact in-place topology edit. The existing chart dialog theme is retained. */
+#chart-dialog.quick-edit-dialog{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto}
+.quick-edit-interface{min-width:0;margin:12px 0;padding:12px;border:1px solid var(--border,#515360);border-radius:8px}
+.quick-edit-interface legend{padding:0 6px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.quick-edit-interface [hidden]{display:none!important}
+#ux53-source-row:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+#ux53-source-row select{flex:1;min-width:180px}
